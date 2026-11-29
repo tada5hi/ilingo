@@ -56,7 +56,7 @@ app.mount('#app');
 - **One-way.** vuecs is the source of truth. Writing `injectLocale().value` does not change the vuecs locale; switch locales through the vuecs manager (`useLocaleManager().set('de')`).
 - **Immediate.** The first sync runs inside `syncLocale`, so the first render (including a server render) already uses the vuecs locale.
 - **`match(value)`** receives the resolved BCP-47 tag and returns the ilingo locale, or `undefined` to leave the ilingo locale untouched. The default is the identity.
-- **No-op without vuecs.** When the `@vuecs/locale` plugin is not installed, `syncLocale` does nothing and returns a no-op stop function. When `@ilingo/vue` is not installed, it throws.
+- **No-op without vuecs.** When the `@vuecs/locale` plugin is not installed, `syncLocale` does nothing and returns a no-op stop function. When the vuecs plugin is installed but `@ilingo/vue` is not, it throws.
 - **Lifecycle.** The watcher runs in an effect scope owned by the app and stops on `app.unmount()`. `syncLocale` returns a `stop()` function to end it earlier. A second call on the same app while the bridge is active returns the first call's `stop` (the first call's options stay in effect).
 
 ## API

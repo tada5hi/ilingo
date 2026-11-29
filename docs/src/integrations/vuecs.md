@@ -53,7 +53,7 @@ The default `match` is the identity. ilingo's own [locale fallback chain](../gui
 | Direction | One-way: vuecs to ilingo. Writing `injectLocale().value` does not change the vuecs locale; switch through `useLocaleManager().set(...)` |
 | First sync | Immediate, inside `syncLocale`, so the first render (also on the server) uses the vuecs locale |
 | Without `@vuecs/locale` | No-op; returns a no-op `stop` |
-| Without `@ilingo/vue` | Throws: install `@ilingo/vue` first |
+| With `@vuecs/locale` but without `@ilingo/vue` | Throws: install `@ilingo/vue` first |
 | Lifecycle | The watcher runs in an effect scope owned by the app and stops on `app.unmount()`, or when you call the returned `stop()` |
 | Second call | While the bridge is active, returns the first call's `stop`; the first call's options stay in effect |
 

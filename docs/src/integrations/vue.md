@@ -131,11 +131,11 @@ Some helpers return visible text from a plain function: a date formatter, a stat
 ```ts
 import { createTranslate, useTranslate } from '@ilingo/vue';
 
-// in setup(), under app.runWithContext(), or with the app: useTranslate(app)
-const translate = useTranslate();
+// with the app (works anywhere), or useTranslate() in setup() / app.runWithContext()
+export function createStatusLabel(app: App) {
+    const translate = useTranslate(app);
 
-export function statusLabel(status: 'open' | 'closed') {
-    return translate({ namespace: 'status', key: status });
+    return (status: 'open' | 'closed') => translate({ namespace: 'status', key: status });
 }
 
 // without Vue's injection context

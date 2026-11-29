@@ -23,7 +23,8 @@ const noop = () => {};
  *
  * Install both plugins before calling it. The first sync runs immediately,
  * so the first render (including a server render) uses the vuecs locale.
- * Without the vuecs plugin this is a no-op; without `@ilingo/vue` it throws.
+ * Without the vuecs plugin this is a no-op. With the vuecs plugin but
+ * without `@ilingo/vue` it throws.
  *
  * The watcher lives in an effect scope owned by the app and stops on
  * `app.unmount()`. A second call while the bridge is active returns the
