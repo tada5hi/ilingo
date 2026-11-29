@@ -13,13 +13,15 @@ npm run build                 # tsdown per workspace, orchestrated by Nx
 npm run test                  # vitest --run per workspace that defines a test script
 npm run lint                  # eslint (flat config) across the repo
 npm run lint:fix              # eslint --fix
+npm run types:check           # attw on every packed package (run after build)
 ```
 
 - **Development Node.js**: 24.11+ on the 24.x line, or 26+ (CI runs on 24). Published runtime requirements are declared in each package manifest.
 - **Package manager**: npm (workspaces)
 - **Build orchestration**: Nx (`nx.json`, cacheable: `build`, `lint`, `test`)
-- **Bundler**: tsdown (Rolldown + Oxc), `dts: false` everywhere — JS only; `@ilingo/vue` adds `unplugin-vue/rolldown` to compile `.vue` SFCs
-- **Type declarations**: every package splits `build:js` (tsdown) from `build:types`, a separate declaration-only pass via `tsconfig.build.json` → `tsc --declaration --emitDeclarationOnly` for `.ts`-only packages (`ilingo`, `@ilingo/fs`, `@ilingo/validup`), `vue-tsc` for Vue packages (`@ilingo/vue`, `@ilingo/vuelidate`, `@ilingo/validup-vue`; tsdown's dts pipeline does not understand `.vue` files). All packages emit `.d.ts` (not `.d.mts`)
+- **Bundler**: tsdown (Rolldown + Oxc). `@ilingo/vue` adds `unplugin-vue/rolldown` to compile `.vue` SFCs
+- **Type declarations**: `.ts`-only packages (`ilingo`, `@ilingo/fs`, `@ilingo/validup`) split `build:js` (tsdown, `dts: false`) from `build:types` (`tsc --declaration --emitDeclarationOnly -p tsconfig.build.json`) and emit per-file `.d.ts`. Vue packages (`@ilingo/vue`, `@ilingo/vuelidate`, `@ilingo/validup-vue`) build with plain `tsdown`, which bundles one `.d.mts` per entry through rolldown-plugin-dts running vue-tsc (`dts: { tsc: { vue: true } }`)
+- **Relative imports** in `packages/*/src` carry an explicit extension (`./a.ts`, `./dir/index.ts`) so declarations resolve under nodenext (#1077); ESLint enforces it, `types:check` (attw, in CI) verifies every `exports` entry
 - **Test runner**: Vitest 5 (config at `packages/<pkg>/test/vitest.config.ts`)
 - **Linter**: ESLint 10 flat config via `@tada5hi/eslint-config` factory (`vue: true`, `typescript: true`)
 - **Releases**: release-please opens the version-bump PR; merging it triggers `tada5hi/monoship@v2` which publishes any workspace whose `version` is not yet on the registry (OIDC trusted publishing, no `NPM_TOKEN` needed)
