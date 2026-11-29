@@ -10,7 +10,7 @@ import type { UseLocaleReturn } from '@vuecs/locale';
 import { LOCALE_MANAGER_SYMBOL } from '@vuecs/locale';
 import type { App } from 'vue';
 import { effectScope, watch } from 'vue';
-import type { SyncLocaleOptions } from './types';
+import type { SyncLocaleOptions } from './types.ts';
 
 const active = new WeakMap<App, () => void>();
 
