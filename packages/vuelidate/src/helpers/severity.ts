@@ -6,7 +6,7 @@
  */
 
 import type { BaseValidation, ValidationRuleCollection } from '@vuelidate/core';
-import { Severity } from '../constants';
+import { Severity } from '../constants.ts';
 
 export function getSeverity<
     T = unknown,

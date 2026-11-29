@@ -14,10 +14,10 @@ import {
     h,
     unref,
 } from 'vue';
-import { injectIlingo } from './composables/instance';
-import { injectLocale } from './composables/locale';
-import { extractReactiveData, resolveSync } from './composables/utils';
-import type { DataMaybeRef } from './types';
+import { injectIlingo } from './composables/instance.ts';
+import { injectLocale } from './composables/locale.ts';
+import { extractReactiveData, resolveSync } from './composables/utils.ts';
+import type { DataMaybeRef } from './types.ts';
 
 /**
  * `<ITranslateT>` — slot-aware translation component.

@@ -5,12 +5,12 @@
     "description": "Vue 3 plugin + composables that wire @ilingo/validup into a Vue app.",
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
+    "types": "./dist/index.d.mts",
     "sideEffects": false,
     "exports": {
         "./package.json": "./package.json",
         ".": {
-            "types": "./dist/index.d.ts",
+            "types": "./dist/index.d.mts",
             "import": "./dist/index.mjs"
         }
     },
@@ -19,9 +19,7 @@
         "dist"
     ],
     "scripts": {
-        "build:js": "tsdown",
-        "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
-        "build": "npm run build:js && npm run build:types",
+        "build": "tsdown",
         "types:check": "attw --pack . --profile esm-only",
         "test": "vitest --config test/vitest.config.ts --run",
         "test:coverage": "vitest --config test/vitest.config.ts --run --coverage",

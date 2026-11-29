@@ -8,8 +8,8 @@
 import type { BaseValidation, ValidationRuleCollection } from '@vuelidate/core';
 import type { ComputedRef, MaybeRef } from 'vue';
 import { computed, unref } from 'vue';
-import type { Severity } from '../constants';
-import { getSeverity } from '../helpers';
+import type { Severity } from '../constants.ts';
+import { getSeverity } from '../helpers/index.ts';
 
 export function useSeverity<
     T = unknown,

@@ -48,8 +48,8 @@ export function install(app: App): void {
 export default { install } satisfies Plugin<[]>;
 
 // Vue-coupled surface.
-export * from './component';
-export * from './component-field-validation';
-export * from './component-t';
-export * from './composables';
-export * from './types';
+export * from './component.ts';
+export * from './component-field-validation.ts';
+export * from './component-t.ts';
+export * from './composables/index.ts';
+export * from './types.ts';

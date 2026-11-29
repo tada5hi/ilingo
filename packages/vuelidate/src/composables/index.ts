@@ -5,6 +5,6 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './use-severity';
-export * from './use-translations-for-base-validation';
-export * from './use-translations-for-nested-validations';
+export * from './use-severity.ts';
+export * from './use-translations-for-base-validation.ts';
+export * from './use-translations-for-nested-validations.ts';

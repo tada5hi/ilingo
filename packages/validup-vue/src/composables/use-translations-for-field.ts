@@ -8,8 +8,8 @@
 import type { FieldState } from '@validup/vue';
 import type { MaybeRef } from 'vue';
 import { computed, unref } from 'vue';
-import type { FieldTranslations } from '../types';
-import { useTranslationsForIssues } from './use-translations-for-issues';
+import type { FieldTranslations } from '../types.ts';
+import { useTranslationsForIssues } from './use-translations-for-issues.ts';
 
 /**
  * Translate the visible errors of a `@validup/vue` `FieldState` to

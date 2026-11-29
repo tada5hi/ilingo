@@ -10,16 +10,16 @@ import { Ilingo } from 'ilingo';
 import type { App, Plugin } from 'vue';
 import { ref } from 'vue';
 import ITranslate from './component.vue';
-import { ITranslateT } from './component-t';
-import { createVTDirective } from './directives/t';
+import { ITranslateT } from './component-t.ts';
+import { createVTDirective } from './directives/t.ts';
 import {
     injectIlingoSafe,
     injectLocale,
     injectLocaleSafe,
     provideIlingo,
     provideLocale,
-} from './composables';
-import type { Options } from './types';
+} from './composables/index.ts';
+import type { Options } from './types.ts';
 
 /**
  * Discriminate an `IIlingo` instance from an `Options` object. Any
@@ -110,9 +110,9 @@ export function install(app: App, input?: Options | IIlingo): void {
 export default { install } satisfies Plugin<Options | IIlingo | undefined>;
 
 export { default as ITranslate } from './component.vue';
-export { ITranslateT } from './component-t';
-export { createVTDirective } from './directives/t';
-export type { VTBinding } from './directives/types';
-export * from './composables';
-export * from './types';
-export * from './helpers';
+export { ITranslateT } from './component-t.ts';
+export { createVTDirective } from './directives/t.ts';
+export type { VTBinding } from './directives/types.ts';
+export * from './composables/index.ts';
+export * from './types.ts';
+export * from './helpers.ts';

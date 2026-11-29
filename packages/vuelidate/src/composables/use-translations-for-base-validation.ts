@@ -10,9 +10,9 @@ import { injectIlingo, injectLocale } from '@ilingo/vue';
 import { isSyncUnavailableError } from 'ilingo';
 import type { BaseValidation, ValidationRuleCollection } from '@vuelidate/core';
 import { computed } from 'vue';
-import { NAMESPACE } from '../constants';
-import type { BaseValidationTranslations } from '../types';
-import { isRuleResult } from '../utils';
+import { NAMESPACE } from '../constants.ts';
+import type { BaseValidationTranslations } from '../types.ts';
+import { isRuleResult } from '../utils/index.ts';
 
 export function useTranslationsForBaseValidation<
     T = unknown,

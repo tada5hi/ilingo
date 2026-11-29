@@ -12,8 +12,8 @@ import type { MaybeRefOrGetter } from 'vue';
 import { shallowRef, toValue } from 'vue';
 import { translateIssues, translateIssuesSync } from '@ilingo/validup';
 import type { IssueTranslation } from '@ilingo/validup';
-import type { FieldTranslations } from '../types';
-import { trySeed } from './seed';
+import type { FieldTranslations } from '../types.ts';
+import { trySeed } from './seed.ts';
 
 /**
  * Translate a list of validup `Issue`s to leaf-level localized messages.

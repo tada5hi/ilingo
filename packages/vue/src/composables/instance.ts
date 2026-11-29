@@ -13,7 +13,7 @@ import {
 import type {
     App,
 } from 'vue';
-import { inject } from '../helpers';
+import { inject } from '../helpers.ts';
 
 const IlingoSymbol = Symbol.for('Ilingo');
 

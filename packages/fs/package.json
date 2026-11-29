@@ -24,9 +24,14 @@
             "import": "./dist/index.mjs"
         },
         "./core": {
-            "types": "./core/index.d.ts",
-            "import": "./core/index.mjs",
-            "require": "./core/index.js"
+            "import": {
+                "types": "./core/index.d.mts",
+                "default": "./core/index.mjs"
+            },
+            "require": {
+                "types": "./core/index.d.ts",
+                "default": "./core/index.js"
+            }
         }
     },
     "files": [

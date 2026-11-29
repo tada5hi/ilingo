@@ -11,9 +11,9 @@ import {
     defineComponent,
     toRef,
 } from 'vue';
-import { useSeverity, useTranslationsForBaseValidation } from './composables';
-import { SlotName } from './constants';
-import type { KeyValue, SlotProps } from './types';
+import { useSeverity, useTranslationsForBaseValidation } from './composables/index.ts';
+import { SlotName } from './constants.ts';
+import type { KeyValue, SlotProps } from './types.ts';
 
 const IVuelidate = defineComponent({
     props: {

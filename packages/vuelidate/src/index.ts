@@ -9,7 +9,7 @@ import type { Options } from '@ilingo/vue';
 import { applyInstallInput } from '@ilingo/vue';
 import type { IIlingo } from 'ilingo';
 import type { App, Plugin } from 'vue';
-import { createMemoryStore } from './store/memory';
+import { createMemoryStore } from './store/memory.ts';
 
 /**
  * Vue plugin install hook. Registers the **eager** vuelidate-message
@@ -32,7 +32,7 @@ export function install(
 
 export default { install } satisfies Plugin<Options | IIlingo | undefined>;
 
-export * from './component';
-export * from './composables';
-export * from './helpers';
-export * from './types';
+export * from './component.ts';
+export * from './composables/index.ts';
+export * from './helpers/index.ts';
+export * from './types.ts';

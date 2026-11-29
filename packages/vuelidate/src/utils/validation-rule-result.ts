@@ -5,9 +5,9 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import { isObject } from './object';
-import { hasOwnProperty } from './has-own-property';
-import type { RuleResult } from '../types';
+import { isObject } from './object.ts';
+import { hasOwnProperty } from './has-own-property.ts';
+import type { RuleResult } from '../types.ts';
 
 export function isRuleResult(input: unknown) : input is RuleResult {
     return isObject(input) &&

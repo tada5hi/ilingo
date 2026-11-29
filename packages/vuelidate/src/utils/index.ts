@@ -5,6 +5,6 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './has-own-property';
-export * from './object';
-export * from './validation-rule-result';
+export * from './has-own-property.ts';
+export * from './object.ts';
+export * from './validation-rule-result.ts';

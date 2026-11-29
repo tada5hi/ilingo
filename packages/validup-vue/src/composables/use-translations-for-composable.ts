@@ -9,8 +9,8 @@ import type { Composable } from '@validup/vue';
 import type { ObjectLiteral } from 'validup';
 import type { MaybeRef } from 'vue';
 import { computed, unref } from 'vue';
-import type { FieldTranslations } from '../types';
-import { useTranslationsForIssues } from './use-translations-for-issues';
+import type { FieldTranslations } from '../types.ts';
+import { useTranslationsForIssues } from './use-translations-for-issues.ts';
 
 /**
  * Translate the form-level `$errors` of a `@validup/vue` `Composable<T>`.
