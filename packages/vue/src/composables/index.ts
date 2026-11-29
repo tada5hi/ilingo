@@ -10,9 +10,11 @@ export * from './locale.ts';
 export * from './use-scoped-catalog.ts';
 export type {
     NamespaceTranslationElement,
+    TranslateFn,
     TranslationElement,
     TranslationsMap,
     UseScopedCatalogResult,
 } from './types.ts';
+export * from './use-translate.ts';
 export * from './use-translation.ts';
 export * from './use-translations.ts';
