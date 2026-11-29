@@ -43,6 +43,7 @@
         "build:js": "tsdown",
         "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
         "build": "npm run build:js && npm run build:types",
+        "types:check": "attw --pack . --profile esm-only",
         "lint": "eslint",
         "lint:fix": "npm run lint -- --fix"
     },

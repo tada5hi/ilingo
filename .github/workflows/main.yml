@@ -76,6 +76,21 @@ jobs:
             -   uses: ./.github/actions/build
             -   run: npm run size
 
+    types:
+        # Packs every package and checks its published declarations with
+        # attw, so each `exports` entry resolves under node16/nodenext as
+        # well as under bundler resolution (#1077).
+        name: Type declarations
+        needs: [build]
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: ./.github/actions/install
+                with:
+                    node-version: ${{ env.PRIMARY_NODE_VERSION }}
+            -   uses: ./.github/actions/build
+            -   run: npm run types:check
+
     smoke:
         # Cross-runtime smoke — boots the built dist under each supported
         # runtime and runs a representative API slice. Catches breakage in

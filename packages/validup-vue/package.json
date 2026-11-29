@@ -22,6 +22,7 @@
         "build:js": "tsdown",
         "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
         "build": "npm run build:js && npm run build:types",
+        "types:check": "attw --pack . --profile esm-only",
         "test": "vitest --config test/vitest.config.ts --run",
         "test:coverage": "vitest --config test/vitest.config.ts --run --coverage",
         "lint": "eslint",
