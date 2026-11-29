@@ -64,3 +64,13 @@ import { install as installIlingoValidup } from '@ilingo/validup-vue';
 installIlingo(app, { locale: 'en' });
 installIlingoValidup(app);
 ```
+
+## [@ilingo/vuecs](./vuecs): @vuecs/locale bridge
+
+`syncLocale(app)` keeps the `@ilingo/vue` locale in step with the [`@vuecs/locale`](https://www.npmjs.com/package/@vuecs/locale) manager: one-way, synced immediately, optionally narrowed with `match`, stopped on unmount.
+
+```typescript
+import { syncLocale } from '@ilingo/vuecs';
+
+syncLocale(app, { match: (value) => value.split('-')[0] });
+```

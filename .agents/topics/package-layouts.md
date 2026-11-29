@@ -156,3 +156,16 @@ src/
 └── types.ts
 playground/                   # local Vue app for manual testing
 ```
+
+### `packages/vuecs/`: `@vuecs/locale` bridge
+
+```
+src/
+├── index.ts                  # barrel
+├── sync-locale.ts            # syncLocale(app, { match? }): watches the vuecs manager's `resolved` (read
+│                             #   from app provides via @ilingo/vue's inject + LOCALE_MANAGER_SYMBOL) into
+│                             #   injectLocale(app) inside an app-owned effectScope; app.onUnmount(stop);
+│                             #   WeakMap memo per app so a second call returns the active stop handle
+└── types.ts                  # SyncLocaleOptions
+test/unit/sync-locale.spec.ts # real @vuecs/locale install (persist: false), no fakes
+```

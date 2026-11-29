@@ -91,3 +91,13 @@ validup-vue/test/unit/
 ```
 
 The first-render tests deliberately assert **before** `await flush()` — that is the whole contract. A test that flushes first cannot distinguish a seeded value from an async one.
+
+### `packages/vuecs/test/`
+
+```text
+unit/
+└── sync-locale.spec.ts         # syncLocale against a real @vuecs/locale install (persist: false):
+                                #   immediate sync, follows set(), match narrowing, undefined keeps
+                                #   the locale, one-way, no-op without vuecs, stop() / app.unmount(),
+                                #   a second call returns the first stop handle
+```
