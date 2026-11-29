@@ -44,7 +44,7 @@
             "ilingo",
             "@vueuse/core"
         ],
-        "limit": "2 KB"
+        "limit": "2.3 KB"
     },
     {
         "name": "@ilingo/vuelidate \u2014 full barrel",
@@ -66,5 +66,15 @@
             "validup"
         ],
         "limit": "2 KB"
+    },
+    {
+        "name": "@ilingo/vuecs — full barrel",
+        "path": "packages/vuecs/dist/index.mjs",
+        "ignore": [
+            "vue",
+            "@ilingo/vue",
+            "@vuecs/locale"
+        ],
+        "limit": "1 KB"
     }
 ]

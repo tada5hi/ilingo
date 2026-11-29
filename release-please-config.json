@@ -19,6 +19,9 @@
         },
         "packages/validup-vue": {
             "component": "validup-vue"
+        },
+        "packages/vuecs": {
+            "component": "vuecs"
         }
     },
     "plugins": [

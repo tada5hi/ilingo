@@ -4,5 +4,6 @@
     "packages/vue": "6.1.3",
     "packages/vuelidate": "7.1.4",
     "packages/validup": "1.2.2",
-    "packages/validup-vue": "1.2.3"
+    "packages/validup-vue": "1.2.3",
+    "packages/vuecs": "0.0.0"
 }
