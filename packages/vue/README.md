@@ -129,6 +129,46 @@ const label = app.runWithContext(() => scope.run(() => useTranslation({ namespac
 scope.stop();
 ```
 
+## Batch translations
+
+`useTranslations(elements)` resolves many keys at once and returns one reactive map keyed by each element's `key`, read as `t.save` in script and template. `useTranslationsForNamespace(namespace, elements)` does the same for elements that share a namespace. Pass the elements as a `const` tuple, so `t.saev` is a type error:
+
+```ts
+import { ref } from 'vue';
+import { useTranslations, useTranslationsForNamespace } from '@ilingo/vue';
+
+const count = ref(2);
+const t = useTranslationsForNamespace('app', [
+    { key: 'save' },
+    { key: 'items', data: { count } },
+] as const);
+
+t.save;  // 'Save'
+t.items; // '2 items', and '3 items' after count.value = 3
+
+const labels = useTranslations([
+    { namespace: 'app', key: 'save' },
+    { namespace: 'form', key: 'name' },
+] as const);
+```
+
+Every entry is a `useTranslation`, so the first render is seeded synchronously, `data` / `count` refs and the locale stay reactive, and cleanup follows the active effect scope. Elements that share a `key` overwrite each other: the last one wins.
+
+## Synchronous lookup for plain functions
+
+`useTranslate()` returns a synchronous `(ctx) => string` over the injected instance and the **current** locale value, for helpers that return visible text outside a template (a formatter, a status label). `createTranslate(instance, locale)` builds the same function from an explicit `IIlingo` and a locale `Ref`, getter or string:
+
+```ts
+import { createTranslate, useTranslate } from '@ilingo/vue';
+
+const translate = useTranslate(); // in setup(), under app.runWithContext(), or useTranslate(app)
+translate({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' while the store needs I/O
+
+const translateFor = createTranslate(ilingo, () => locale.value);
+```
+
+The locale is read on each call unless `ctx.locale` is given. A missing key and a `SyncUnavailableError` both return the `<namespace>.<key>` placeholder; any other store or formatter error is rethrown.
+
 ## Install input
 
 `install(app, input?)` (also the plugin's default export, so `app.use(plugin, input)` works) accepts:
