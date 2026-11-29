@@ -162,12 +162,12 @@ Every entry is a `useTranslation`, so the first render is seeded synchronously, 
 import { createTranslate, useTranslate } from '@ilingo/vue';
 
 const translate = useTranslate(); // in setup(), under app.runWithContext(), or useTranslate(app)
-translate({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' while the store needs I/O
+translate({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' if the store can't answer synchronously
 
 const translateFor = createTranslate(ilingo, () => locale.value);
 ```
 
-The locale is read on each call unless `ctx.locale` is given. A missing key and a `SyncUnavailableError` both return the `<namespace>.<key>` placeholder; any other store or formatter error is rethrown.
+The locale is read on each call unless `ctx.locale` is given. A missing key and a `SyncUnavailableError` both return the `<namespace>.<key>` placeholder; any other store or formatter error is rethrown. It never starts I/O itself: a lazy store (a `LoaderStore`, a remote adapter) keeps returning the placeholder for a namespace until something loads it, so warm those first (`await ilingo.get(...)` for each locale and namespace the helper uses, or render a `useTranslation` for it).
 
 ## Install input
 
