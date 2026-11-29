@@ -5,5 +5,5 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './sync-locale';
-export * from './types';
+export * from './sync-locale.ts';
+export * from './types.ts';

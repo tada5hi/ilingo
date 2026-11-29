@@ -11,13 +11,14 @@ import { defineConfig } from 'tsdown';
  * `@vuecs/locale` bridge for `@ilingo/vue`. Every peer (`@ilingo/vue`,
  * `@vuecs/locale`, `vue`) stays external.
  *
- * `dts: false` + a separate `vue-tsc` pass, matching the other Vue
- * packages (`@ilingo/vue`, `@ilingo/vuelidate`, `@ilingo/validup-vue`).
+ * Declarations are bundled into one `.d.mts` (`dts: { tsc: { vue: true } }`),
+ * matching the other Vue packages, so no relative specifier reaches the
+ * published types (#1077).
  */
 export default defineConfig({
     entry: 'src/index.ts',
     format: 'esm',
-    dts: false,
+    dts: { tsc: { vue: true } },
     sourcemap: true,
     clean: true,
 });
