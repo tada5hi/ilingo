@@ -5,7 +5,7 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { Fallback } from '../types';
+import type { Fallback } from '../types.ts';
 
 /**
  * Derive the BCP-47 parent tags of a locale, from most-specific to most-generic.

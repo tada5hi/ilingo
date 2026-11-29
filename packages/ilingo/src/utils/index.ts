@@ -5,20 +5,20 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './env';
-export * from './formatters';
-export type { Formatter, FormatterOptions } from './types';
-export * from './identify';
-export * from './language';
-export * from './translations-record';
-export type { TranslationsRecordParsed } from './types';
-export * from './locale';
-export * from './negotiate';
-export * from './template';
+export * from './env.ts';
+export * from './formatters.ts';
+export type { Formatter, FormatterOptions } from './types.ts';
+export * from './identify.ts';
+export * from './language/index.ts';
+export * from './translations-record.ts';
+export type { TranslationsRecordParsed } from './types.ts';
+export * from './locale.ts';
+export * from './negotiate.ts';
+export * from './template.ts';
 export type {
     TemplateContext,
     TextToken,
     VarToken,
     SlotToken,
     TemplateToken,
-} from './types';
+} from './types.ts';

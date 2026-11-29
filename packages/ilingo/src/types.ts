@@ -5,9 +5,9 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { IStore } from './store';
-import type { Formatter, FormatterRegistry  } from './utils';
-import type { IlingoOptions } from './options';
+import type { IStore } from './store/index.ts';
+import type { Formatter, FormatterRegistry  } from './utils/index.ts';
+import type { IlingoOptions } from './options/index.ts';
 
 export type PluralCategory = 'zero' | 'one' | 'two' | 'few' | 'many' | 'other';
 

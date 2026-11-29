@@ -14,7 +14,7 @@ import type {
     PluralNode,
     Translations,
     TranslationsNode,
-} from './types';
+} from './types.ts';
 
 /**
  * A terminal group of translations for the surrounding namespace. The data

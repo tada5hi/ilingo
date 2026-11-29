@@ -6,15 +6,15 @@
  */
 
 import { getPathValue, setPathValue } from 'pathtrace';
-import { normalizeCatalog } from '../catalog/normalize';
-import type { Leaf, Locales } from '../types';
-import { isPluralNode } from '../utils/identify';
+import { normalizeCatalog } from '../catalog/normalize.ts';
+import type { Leaf, Locales } from '../types.ts';
+import { isPluralNode } from '../utils/identify.ts';
 import type {
     IMutableStore,
     MemoryStoreOptions,
     StoreGetContext,
     StoreSetContext,
-} from './types';
+} from './types.ts';
 
 export class MemoryStore implements IMutableStore {
     readonly id: string | symbol;

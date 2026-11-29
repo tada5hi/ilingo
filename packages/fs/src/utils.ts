@@ -7,7 +7,7 @@
 
 import { normalize } from 'pathe';
 import process from 'node:process';
-import type { FSStoreOptions, FSStoreOptionsInput } from './types';
+import type { FSStoreOptions, FSStoreOptionsInput } from './types.ts';
 
 export function normalizeOptions(input: FSStoreOptionsInput = {}): FSStoreOptions {
     let directory: string[];

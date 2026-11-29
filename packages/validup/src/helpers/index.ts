@@ -5,5 +5,5 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './translate-issue';
-export type { TranslateIssueOptions } from './types';
+export * from './translate-issue.ts';
+export type { TranslateIssueOptions } from './types.ts';

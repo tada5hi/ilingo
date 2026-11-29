@@ -1,4 +1,4 @@
-import type { Formatter, FormatterOptions } from './types';
+import type { Formatter, FormatterOptions } from './types.ts';
 
 
 /**

@@ -5,7 +5,7 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import { bcp47Parents } from './locale';
+import { bcp47Parents } from './locale.ts';
 
 /**
  * Pick the best match between a list of supported locales and a list of

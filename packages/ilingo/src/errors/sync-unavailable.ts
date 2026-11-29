@@ -1,4 +1,4 @@
-import type { SyncUnavailableErrorOptions } from './types';
+import type { SyncUnavailableErrorOptions } from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)
@@ -7,9 +7,9 @@ import type { SyncUnavailableErrorOptions } from './types';
  */
 
 import { markInstanceof } from '@ebec/core';
-import { IlingoError } from './base';
-import { isSyncUnavailableError } from './check';
-import { SYNC_UNAVAILABLE_ERROR_INSTANCE } from './constants';
+import { IlingoError } from './base.ts';
+import { isSyncUnavailableError } from './check.ts';
+import { SYNC_UNAVAILABLE_ERROR_INSTANCE } from './constants.ts';
 
 /**
  * Thrown by a synchronous read that *may* hold the value but cannot produce it

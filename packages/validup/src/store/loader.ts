@@ -6,7 +6,7 @@
  */
 
 import { LoaderStore, type TranslationsNode } from 'ilingo';
-import { NAMESPACE, STORE_ID } from '../constants';
+import { NAMESPACE, STORE_ID } from '../constants.ts';
 
 /**
  * Per-locale dynamic loaders. Each `import()` is a distinct module
@@ -16,10 +16,10 @@ import { NAMESPACE, STORE_ID } from '../constants';
  * data up front (unlike `@ilingo/validup/store/memory`).
  */
 const loaders: Record<string, () => Promise<TranslationsNode>> = {
-    en: () => import('../translations/en').then((m) => m.default),
-    de: () => import('../translations/de').then((m) => m.default),
-    fr: () => import('../translations/fr').then((m) => m.default),
-    es: () => import('../translations/es').then((m) => m.default),
+    en: () => import('../translations/en.ts').then((m) => m.default),
+    de: () => import('../translations/de.ts').then((m) => m.default),
+    fr: () => import('../translations/fr.ts').then((m) => m.default),
+    es: () => import('../translations/es.ts').then((m) => m.default),
 };
 
 /**

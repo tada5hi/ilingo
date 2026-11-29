@@ -14,7 +14,7 @@ import type {
     PluralForms,
     PluralNode,
     TranslationsNode,
-} from '../types';
+} from '../types.ts';
 
 const PLURAL_CATEGORIES = new Set<PluralCategory>([
     'zero',

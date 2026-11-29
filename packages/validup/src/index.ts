@@ -31,6 +31,6 @@
  * component, and the install plugin.
  */
 
-export * from './constants';
-export * from './helpers';
-export * from './types';
+export * from './constants.ts';
+export * from './helpers/index.ts';
+export * from './types.ts';

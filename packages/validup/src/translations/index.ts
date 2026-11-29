@@ -5,7 +5,7 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export { default as en } from './en';
-export { default as de } from './de';
-export { default as fr } from './fr';
-export { default as es } from './es';
+export { default as en } from './en.ts';
+export { default as de } from './de.ts';
+export { default as fr } from './fr.ts';
+export { default as es } from './es.ts';

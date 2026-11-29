@@ -6,8 +6,8 @@
  */
 
 import { BaseError, markInstanceof } from '@ebec/core';
-import { isIlingoError } from './check';
-import { ILINGO_ERROR_INSTANCE } from './constants';
+import { isIlingoError } from './check.ts';
+import { ILINGO_ERROR_INSTANCE } from './constants.ts';
 
 /**
  * Base class for every error thrown by ilingo itself, so a consumer can catch

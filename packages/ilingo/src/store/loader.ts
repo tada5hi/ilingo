@@ -7,7 +7,7 @@ import type {
     LoaderStoreOptions,
     StoreGetContext,
     StoreSetContext,
-} from './types';
+} from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)
@@ -16,10 +16,10 @@ import type {
  */
 
 import { getPathValue, setPathValue } from 'pathtrace';
-import { normalizeNamespaceBody } from '../catalog/normalize';
-import { SyncUnavailableError } from '../errors';
-import type { Leaf, Translations } from '../types';
-import { isPluralNode } from '../utils/identify';
+import { normalizeNamespaceBody } from '../catalog/normalize.ts';
+import { SyncUnavailableError } from '../errors/index.ts';
+import type { Leaf, Translations } from '../types.ts';
+import { isPluralNode } from '../utils/identify.ts';
 
 /**
  * Separator used to join `(locale, namespace)` into a cache key. The NUL byte

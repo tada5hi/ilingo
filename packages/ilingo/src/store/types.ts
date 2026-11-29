@@ -11,7 +11,7 @@ import type {
     NamespaceBodyInput,
     PluralNode,
     Translations,
-} from '../types';
+} from '../types.ts';
 
 
 export type StoreGetContext = {
