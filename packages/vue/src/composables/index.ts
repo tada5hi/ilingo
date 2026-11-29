@@ -8,5 +8,11 @@
 export * from './instance.ts';
 export * from './locale.ts';
 export * from './use-scoped-catalog.ts';
-export type { UseScopedCatalogResult } from './types.ts';
+export type {
+    NamespaceTranslationElement,
+    TranslationElement,
+    TranslationsMap,
+    UseScopedCatalogResult,
+} from './types.ts';
 export * from './use-translation.ts';
+export * from './use-translations.ts';

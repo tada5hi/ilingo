@@ -13,3 +13,23 @@ export type UseScopedCatalogResult = {
      */
     t(ctx: GetContextReactive): Ref<string>;
 };
+
+/**
+ * One entry of `useTranslations`: the same shape `useTranslation` takes
+ * (`namespace`, `key`, optional reactive `data` / `count`, `locale`).
+ */
+export type TranslationElement = GetContextReactive;
+
+/**
+ * One entry of `useTranslationsForNamespace`: a `TranslationElement` whose
+ * namespace is given once for the whole batch.
+ */
+export type NamespaceTranslationElement = Omit<GetContextReactive, 'namespace'>;
+
+/**
+ * The reactive map returned by `useTranslations` and
+ * `useTranslationsForNamespace`, keyed by each element's `key`.
+ */
+export type TranslationsMap<T extends readonly { key: string }[]> = {
+    readonly [K in T[number]['key']]: string
+};
