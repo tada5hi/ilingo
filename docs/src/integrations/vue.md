@@ -143,7 +143,7 @@ export function createStatusLabel(app: App) {
 const translateFor = createTranslate(ilingo, () => locale.value);
 ```
 
-It reads through [`Ilingo.getSync()`](../guide/stores#synchronous-reads-getsync). A missing key and a `SyncUnavailableError` (a store that still needs I/O) both return the `<namespace>.<key>` placeholder. Any other store or formatter error is rethrown: a plain helper is not on the mount path, so there is no reason to swallow it. Pass `ctx.locale` to override the current locale for one call.
+It reads through [`Ilingo.getSync()`](../guide/stores#synchronous-reads-getsync). A missing key and a `SyncUnavailableError` (the store cannot answer without I/O) both return the `<namespace>.<key>` placeholder. Any other store or formatter error is rethrown: a plain helper is not on the mount path, so there is no reason to swallow it. Pass `ctx.locale` to override the current locale for one call. It never starts I/O itself: a lazy store (a `LoaderStore`, a remote adapter) keeps returning the placeholder for a namespace until something loads it, so warm those first (`await ilingo.get(...)` for each locale and namespace the helper uses, or render a `useTranslation` for it).
 
 ## `<ITranslate>` component
 
