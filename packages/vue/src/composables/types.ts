@@ -1,4 +1,4 @@
-import type { IIlingo } from 'ilingo';
+import type { GetContext, IIlingo } from 'ilingo';
 import type { Ref } from 'vue';
 import type { GetContextReactive } from '../types.ts';
 
@@ -13,6 +13,13 @@ export type UseScopedCatalogResult = {
      */
     t(ctx: GetContextReactive): Ref<string>;
 };
+
+/**
+ * A synchronous lookup returned by `createTranslate` / `useTranslate`: the
+ * translation, or `<namespace>.<key>` for a missing key and while a store
+ * still needs I/O.
+ */
+export type TranslateFn = (ctx: GetContext) => string;
 
 /**
  * One entry of `useTranslations`: the same shape `useTranslation` takes
