@@ -35,7 +35,7 @@ export function createTranslate(
                 locale: ctx.locale ?? toValue(locale),
             });
 
-            return value ?? placeholder;
+            return value || placeholder;
         } catch (e) {
             if (isSyncUnavailableError(e)) {
                 return placeholder;
