@@ -123,6 +123,7 @@ const labels = useTranslations([
 - The map is typed from the `const` tuple (`TranslationsMap<T>`), so `t.saev` is a type error.
 - Each entry is a `useTranslation`: the first render is [seeded synchronously](#the-first-render-is-not-a-placeholder), `data` / `count` refs and the locale stay reactive, invalidation re-runs the entry, and cleanup follows the active effect scope (same rules as [outside a component](#calling-it-outside-a-component)).
 - Elements that share a `key` (the same key in two namespaces) overwrite each other: the last one wins.
+- Read entries off the map (`t.save`); destructuring (`const { save } = t`) copies the current string and loses reactivity.
 
 ## Synchronous lookup: `useTranslate`
 
