@@ -63,6 +63,17 @@ const cards: IntegrationCard[] = [
             '<IValidup> / <IValidupT> renderless components',
         ],
     },
+    {
+        name: '@ilingo/vuecs',
+        accent: '#0ea5e9',
+        href: '/integrations/vuecs',
+        summary: 'Let @vuecs/locale drive the ilingo locale.',
+        bullets: [
+            'syncLocale(app): one-way, immediate sync',
+            'match() narrows de-AT onto a catalog locale',
+            'No-op without the vuecs plugin, stops on unmount',
+        ],
+    },
 ];
 </script>
 
