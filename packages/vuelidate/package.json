@@ -5,31 +5,41 @@
     "description": "Vuelidate message adapter for ilingo — drop-in localized validator messages (EN/DE/FR/ES) for Vue 3 forms.",
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",
-    "types": "./dist/index.d.ts",
+    "types": "./dist/index.d.mts",
     "sideEffects": false,
     "exports": {
         "./package.json": "./package.json",
         ".": {
-            "types": "./dist/index.d.ts",
+            "types": "./dist/index.d.mts",
             "import": "./dist/index.mjs"
         },
         "./store/memory": {
-            "types": "./dist/store/memory.d.ts",
+            "types": "./dist/store/memory.d.mts",
             "import": "./dist/store/memory.mjs"
         },
         "./store/loader": {
-            "types": "./dist/store/loader.d.ts",
+            "types": "./dist/store/loader.d.mts",
             "import": "./dist/store/loader.mjs"
         },
         "./core": {
-            "types": "./core/index.d.ts",
-            "import": "./core/index.mjs",
-            "require": "./core/index.js"
+            "import": {
+                "types": "./core/index.d.mts",
+                "default": "./core/index.mjs"
+            },
+            "require": {
+                "types": "./core/index.d.ts",
+                "default": "./core/index.js"
+            }
         },
         "./vue": {
-            "types": "./vue/index.d.ts",
-            "import": "./vue/index.mjs",
-            "require": "./vue/index.js"
+            "import": {
+                "types": "./vue/index.d.mts",
+                "default": "./vue/index.mjs"
+            },
+            "require": {
+                "types": "./vue/index.d.ts",
+                "default": "./vue/index.js"
+            }
         }
     },
     "files": [
@@ -40,9 +50,8 @@
     ],
     "scripts": {
         "dev": "vite",
-        "build:js": "tsdown",
-        "build:types": "vue-tsc --declaration --emitDeclarationOnly -p tsconfig.build.json",
-        "build": "npm run build:js && npm run build:types",
+        "build": "tsdown",
+        "types:check": "attw --pack . --profile esm-only",
         "lint": "eslint",
         "lint:fix": "npm run lint -- --fix"
     },

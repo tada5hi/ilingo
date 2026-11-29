@@ -5,17 +5,17 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './catalog';
-export * from './catalog/normalize';
-export * from './errors';
-export * from './options';
-export * from './module';
+export * from './catalog.ts';
+export * from './catalog/normalize.ts';
+export * from './errors/index.ts';
+export * from './options/index.ts';
+export * from './module.ts';
 export {
     LoaderStore,
     MemoryStore,
     isInvalidatingStore,
     isMutableStore,
-} from './store';
+} from './store/index.ts';
 export type {
     IInvalidatingStore,
     IMutableStore,
@@ -26,6 +26,6 @@ export type {
     MemoryStoreOptions,
     StoreGetContext,
     StoreSetContext,
-} from './store';
-export * from './utils';
-export * from './types';
+} from './store/index.ts';
+export * from './utils/index.ts';
+export * from './types.ts';

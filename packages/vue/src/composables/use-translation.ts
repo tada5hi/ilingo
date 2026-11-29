@@ -14,10 +14,10 @@ import {
     ref,
     unref,
 } from 'vue';
-import type { GetContextReactive } from '../types';
-import { extractReactiveData, resolveSync } from './utils';
-import { injectIlingo } from './instance';
-import { injectLocale } from './locale';
+import type { GetContextReactive } from '../types.ts';
+import { extractReactiveData, resolveSync } from './utils.ts';
+import { injectIlingo } from './instance.ts';
+import { injectLocale } from './locale.ts';
 
 /**
  * Reactive translation for `(namespace, key)` in the injected locale.

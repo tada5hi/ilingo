@@ -14,15 +14,15 @@ import { defineConfig } from 'tsdown';
  * aliases. All `@ilingo/validup` core symbols stay external — consumers
  * always have it installed alongside this package.
  *
- * `dts: false` + a separate `vue-tsc` pass because tsdown's `oxc` dts
- * pipeline doesn't understand `.vue` SFCs (this package has none, but
- * the convention matches `@ilingo/vue` / `@ilingo/vuelidate` so a
- * future SFC drops in without a build-script churn).
+ * Bundled declarations through rolldown-plugin-dts with vue-tsc
+ * (`tsc.vue`), like `@ilingo/vue` / `@ilingo/vuelidate`: this package
+ * has no SFC today, but one drops in without build-script churn, and no
+ * relative specifier survives into the emitted .d.mts (#1077).
  */
 export default defineConfig({
     entry: 'src/index.ts',
     format: 'esm',
-    dts: false,
+    dts: { tsc: { vue: true } },
     sourcemap: true,
     clean: true,
 });

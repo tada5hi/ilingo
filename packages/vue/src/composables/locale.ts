@@ -15,7 +15,7 @@ import type {
     App,
     Ref,
 } from 'vue';
-import { inject } from '../helpers';
+import { inject } from '../helpers.ts';
 
 const LocaleSymbol = Symbol.for('ILocale');
 

@@ -6,9 +6,9 @@
  */
 
 import { matchesInstanceof } from '@ebec/core';
-import { ILINGO_ERROR_INSTANCE, SYNC_UNAVAILABLE_ERROR_INSTANCE } from './constants';
-import type { IlingoError } from './base';
-import type { SyncUnavailableError } from './sync-unavailable';
+import { ILINGO_ERROR_INSTANCE, SYNC_UNAVAILABLE_ERROR_INSTANCE } from './constants.ts';
+import type { IlingoError } from './base.ts';
+import type { SyncUnavailableError } from './sync-unavailable.ts';
 
 /**
  * Type guard for {@link IlingoError} — "did this come from ilingo?".

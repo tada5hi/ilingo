@@ -4,8 +4,8 @@ import type { PropType } from 'vue';
 import {
     defineComponent,
 } from 'vue';
-import { useTranslation } from './composables';
-import type { DataMaybeRef } from './types';
+import { useTranslation } from './composables/index.ts';
+import type { DataMaybeRef } from './types.ts';
 
 export default defineComponent({
     props: {

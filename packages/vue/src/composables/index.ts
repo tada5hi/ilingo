@@ -5,8 +5,8 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './instance';
-export * from './locale';
-export * from './use-scoped-catalog';
-export type { UseScopedCatalogResult } from './types';
-export * from './use-translation';
+export * from './instance.ts';
+export * from './locale.ts';
+export * from './use-scoped-catalog.ts';
+export type { UseScopedCatalogResult } from './types.ts';
+export * from './use-translation.ts';

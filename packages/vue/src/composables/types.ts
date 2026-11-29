@@ -1,6 +1,6 @@
 import type { IIlingo } from 'ilingo';
 import type { Ref } from 'vue';
-import type { GetContextReactive } from '../types';
+import type { GetContextReactive } from '../types.ts';
 
 export type UseScopedCatalogResult = {
     /** The scoped `Ilingo` instance — exposed for advanced cases. */

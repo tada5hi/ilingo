@@ -7,7 +7,7 @@
 
 import type { RuleResultWithParams } from '@vuelidate/core';
 import type { Ref } from 'vue';
-import type { Severity } from './constants';
+import type { Severity } from './constants.ts';
 
 export type RuleResult = Omit<RuleResultWithParams, '$params'> & {
     $params?: RuleResultWithParams['$params']

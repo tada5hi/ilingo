@@ -1,4 +1,4 @@
-import type { UseScopedCatalogResult } from './types';
+import type { UseScopedCatalogResult } from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)
@@ -11,10 +11,10 @@ import type { CatalogInput } from 'ilingo';
 import { MemoryStore } from 'ilingo';
 import type { Ref } from 'vue';
 import { unref } from 'vue';
-import type { GetContextReactive } from '../types';
-import { injectIlingo, provideIlingo } from './instance';
-import { injectLocale } from './locale';
-import { extractReactiveData, resolveSync } from './utils';
+import type { GetContextReactive } from '../types.ts';
+import { injectIlingo, provideIlingo } from './instance.ts';
+import { injectLocale } from './locale.ts';
+import { extractReactiveData, resolveSync } from './utils.ts';
 
 /**
  * Scope a per-component message catalog. Creates a fresh `Ilingo` instance,

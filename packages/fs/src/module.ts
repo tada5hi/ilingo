@@ -32,8 +32,8 @@ import {
     isBCP47LanguageCode,
     normalizeNamespaceBody,
 } from 'ilingo';
-import type { FSStoreOptionsInput } from './types';
-import { normalizeOptions } from './utils';
+import type { FSStoreOptionsInput } from './types.ts';
+import { normalizeOptions } from './utils.ts';
 import type { TwinBody } from 'twinop';
 import { op, runTwinAsync, runTwinSync } from 'twinop';
 

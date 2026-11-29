@@ -5,8 +5,8 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-export * from './base';
-export * from './check';
-export * from './constants';
-export * from './sync-unavailable';
-export type { SyncUnavailableErrorOptions } from './types';
+export * from './base.ts';
+export * from './check.ts';
+export * from './constants.ts';
+export * from './sync-unavailable.ts';
+export type { SyncUnavailableErrorOptions } from './types.ts';

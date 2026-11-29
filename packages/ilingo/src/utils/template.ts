@@ -1,4 +1,4 @@
-import type { TemplateContext, TemplateToken } from './types';
+import type { TemplateContext, TemplateToken } from './types.ts';
 /*
  * Copyright (c) 2023.
  * Author Peter Placzek (tada5hi)
@@ -7,7 +7,7 @@ import type { TemplateContext, TemplateToken } from './types';
  */
 
 
-import { parseFormatterOptions, parseModifier } from './formatters';
+import { parseFormatterOptions, parseModifier } from './formatters.ts';
 
 const DEFAULT_REGEX = /\{\{\s*([^,}]+?)(?:\s*,\s*([^}]+?))?\s*\}\}/g;
 

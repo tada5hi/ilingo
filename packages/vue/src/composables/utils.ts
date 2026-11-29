@@ -9,7 +9,7 @@
 import type { Data, GetContext, IIlingo } from 'ilingo';
 import { isProductionEnv, isSyncUnavailableError } from 'ilingo';
 import { unref } from 'vue';
-import type { DataMaybeRef } from '../types';
+import type { DataMaybeRef } from '../types.ts';
 
 /**
  * Errors already reported by {@link resolveSync}, so a broken store warns once

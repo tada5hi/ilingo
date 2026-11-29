@@ -5,10 +5,10 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { IlingoOptions } from './options';
-import { LOCALE_DEFAULT } from './constants';
-import type { IStore } from './store';
-import { SyncUnavailableError } from './errors';
+import type { IlingoOptions } from './options/index.ts';
+import { LOCALE_DEFAULT } from './constants.ts';
+import type { IStore } from './store/index.ts';
+import { SyncUnavailableError } from './errors/index.ts';
 import type {
     Data,
     Fallback,
@@ -16,14 +16,14 @@ import type {
     IIlingo,
     Leaf,
     MissingKeyHandler,
-} from './types';
-import type { Formatter } from './utils';
+} from './types.ts';
+import type { Formatter } from './utils/index.ts';
 import {
     FormatterRegistry,
     isProductionEnv,
     resolveLocaleChain,
     template,
-} from './utils';
+} from './utils/index.ts';
 
 export class Ilingo implements IIlingo {
     /**

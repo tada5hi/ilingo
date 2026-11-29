@@ -15,7 +15,7 @@ import { ITranslateT } from '@ilingo/vue';
 import { NAMESPACE, coerceIssueData } from '@ilingo/validup';
 import type { IssueSlotProps } from '@ilingo/validup';
 import type { Issue } from '@ebec/core';
-import { useTranslationsForIssues } from './composables';
+import { useTranslationsForIssues } from './composables/index.ts';
 
 /**
  * Slot-aware sibling of `<IValidup>` — wires validup issues into

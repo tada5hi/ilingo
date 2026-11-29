@@ -12,9 +12,9 @@
  * `Options.formatters` constructor option; the built-ins are `number`,
  * `date`, and `list`.
  */
-import type { FormatterRegistry } from './formatters';
+import type { FormatterRegistry } from './formatters.ts';
 
-import type { PluralNode } from '../types';
+import type { PluralNode } from '../types.ts';
 
 export type Formatter = (
     value: unknown,

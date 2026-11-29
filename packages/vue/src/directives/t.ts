@@ -1,4 +1,4 @@
-import type { VTBinding } from './types';
+import type { VTBinding } from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)

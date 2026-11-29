@@ -6,8 +6,8 @@
  */
 
 import type { Validation, ValidationArgs } from '@vuelidate/core';
-import type { NestedValidationsTranslations } from '../types';
-import { useTranslationsForBaseValidation } from './use-translations-for-base-validation';
+import type { NestedValidationsTranslations } from '../types.ts';
+import { useTranslationsForBaseValidation } from './use-translations-for-base-validation.ts';
 
 export function useTranslationsForNestedValidations<
     V extends ValidationArgs = ValidationArgs,

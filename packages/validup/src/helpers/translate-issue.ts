@@ -1,4 +1,4 @@
-import type { TranslateIssueOptions } from './types';
+import type { TranslateIssueOptions } from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)
@@ -10,8 +10,8 @@ import { isProductionEnv, isSyncUnavailableError } from 'ilingo';
 import type { IIlingo } from 'ilingo';
 import type { Issue, IssueGroup, IssueItem } from '@ebec/core';
 import { flattenIssueItems } from '@ebec/core';
-import { NAMESPACE } from '../constants';
-import type { IssueGroupTranslation } from '../types';
+import { NAMESPACE } from '../constants.ts';
+import type { IssueGroupTranslation } from '../types.ts';
 
 /**
  * Coerce validup's `Record<string, unknown>` issue-data shape into

@@ -15,13 +15,13 @@ import {
     defineNamespace,
     parseTranslationsRecord,
 } from 'ilingo';
-import { NAMESPACE, STORE_ID } from '../constants';
+import { NAMESPACE, STORE_ID } from '../constants.ts';
 import {
     de,
     en,
     es,
     fr,
-} from '../translations';
+} from '../translations/index.ts';
 
 /**
  * Eager in-memory catalog: all four shipped locales (`en`, `de`, `fr`,
@@ -105,4 +105,4 @@ export async function extendStore(store: IMutableStore) {
 // Re-export the raw per-locale catalogs from the eager entry point (they
 // are bundled here anyway). The lazy `loader` entry imports them on demand
 // instead.
-export * from '../translations';
+export * from '../translations/index.ts';

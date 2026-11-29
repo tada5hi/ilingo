@@ -12,15 +12,15 @@ import type {
     NamespaceBodyInput,
     NamespaceChild,
     Translations,
-} from '../types';
+} from '../types.ts';
 import {
     isCatalogNode,
     isLocaleNode,
     isNamespaceNode,
     isPluralNode,
     isTranslationsNode,
-} from '../utils/identify';
-import { isProductionEnv } from '../utils/env';
+} from '../utils/identify.ts';
+import { isProductionEnv } from '../utils/env.ts';
 
 /**
  * Namespace key for translations placed directly under a locale (no enclosing

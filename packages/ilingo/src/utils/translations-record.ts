@@ -1,4 +1,4 @@
-import type { TranslationsRecordParsed } from './types';
+import type { TranslationsRecordParsed } from './types.ts';
 /*
  * Copyright (c) 2026.
  * Author Peter Placzek (tada5hi)
@@ -6,8 +6,8 @@ import type { TranslationsRecordParsed } from './types';
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { Translations } from '../types';
-import { isPluralNode } from './identify';
+import type { Translations } from '../types.ts';
+import { isPluralNode } from './identify.ts';
 
 export function parseTranslationsRecord(record: Translations, parent?: string): TranslationsRecordParsed[] {
     const output : TranslationsRecordParsed[] = [];

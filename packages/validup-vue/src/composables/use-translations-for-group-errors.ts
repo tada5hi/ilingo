@@ -9,8 +9,8 @@ import type { Composable } from '@validup/vue';
 import type { ObjectLiteral } from 'validup';
 import type { MaybeRef } from 'vue';
 import { unref } from 'vue';
-import type { GroupTranslations } from '../types';
-import { useTranslatedGroups } from './shared';
+import type { GroupTranslations } from '../types.ts';
+import { useTranslatedGroups } from './shared.ts';
 
 /**
  * Translate the **group-level** errors (`$groupErrors`) of a

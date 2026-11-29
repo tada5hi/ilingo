@@ -9,8 +9,8 @@ import type { PropType, SlotsType, VNodeChild } from 'vue';
 import { defineComponent, toRef } from 'vue';
 import { SlotName } from '@ilingo/validup';
 import type { FieldState } from '@validup/vue';
-import type { FieldValidation } from './types';
-import { useFieldValidation } from './composables';
+import type { FieldValidation } from './types.ts';
+import { useFieldValidation } from './composables/index.ts';
 
 /**
  * Renderless companion to {@link useFieldValidation} for **template-only**

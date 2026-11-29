@@ -1,6 +1,6 @@
-import type { IStore } from '../store';
-import type { Fallback, MissingKeyHandler } from '../types';
-import type { Formatter } from '../utils/types';
+import type { IStore } from '../store/index.ts';
+import type { Fallback, MissingKeyHandler } from '../types.ts';
+import type { Formatter } from '../utils/types.ts';
 
 /**
  * Options accepted by the `Ilingo` constructor and `Ilingo.clone()`.
