@@ -37,9 +37,21 @@ import { syncLocale } from '@ilingo/vuecs';
 import { createApp } from 'vue';
 
 const app = createApp(App);
-app.use(vuecsLocale, { initial: 'auto' });
+// `supported` narrows the vuecs locale onto the locales you have catalogs
+// for: 'de-AT' resolves to 'de', 'fr' to the fallback.
+app.use(vuecsLocale, { initial: 'auto', supported: ['en', 'de'], fallback: 'en' });
 installIlingo(app, { store });
 
+syncLocale(app);
+
+app.mount('#app');
+```
+
+With `supported`, the resolved vuecs locale is always one of your locales, so the vuecs side (`<html lang>`, `useLocale()`, the Nuxt server render) and ilingo agree, and `syncLocale` needs no `match`. The same option exists on the `@vuecs/nuxt` `locale` module options. It was added in [tada5hi/vuecs#1798](https://github.com/tada5hi/vuecs/pull/1798).
+
+Without `supported` (older `@vuecs/locale`), narrow on the ilingo side with `match` instead:
+
+```ts
 syncLocale(app, {
     // 'de-AT' -> 'de'; return undefined to keep the current ilingo locale
     match: (value) => {
@@ -47,9 +59,9 @@ syncLocale(app, {
         return ['en', 'de'].includes(language) ? language : undefined;
     },
 });
-
-app.mount('#app');
 ```
+
+`match` only changes what ilingo sees: the vuecs locale (and `<html lang>`) still holds the unmatched tag, such as `fr`.
 
 ## Behavior
 
