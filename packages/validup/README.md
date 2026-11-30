@@ -38,7 +38,7 @@ Turn a validup `Issue` into a sentence in the user's language: the helpers look 
 npm install @ilingo/validup ilingo validup
 ```
 
-ESM only, Node.js 22 or later on the server. Peer dependencies: `ilingo` and `validup`. `@ebec/core` (the issue model) is installed as a dependency; add it to your own `package.json` too if you import from it directly, as the quick start does.
+ESM only, Node.js 22.12 or later on the server. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). Peer dependencies: `ilingo` and `validup`. `@ebec/core` (the issue model) is installed as a dependency; add it to your own `package.json` too if you import from it directly, as the quick start does.
 
 ## Quick start
 

@@ -52,5 +52,5 @@ The Vue 3 layer for `@ilingo/validup`: composables, the `<IValidup>` / `<IValidu
 
 ## Requirements
 
-- **Node.js 22+** for development. The published bundles run anywhere ES2022 + `Intl.PluralRules` / `Intl.NumberFormat` / `Intl.DateTimeFormat` / `Intl.ListFormat` are available — which is every modern browser and every supported Node version.
-- **ESM only.** Every package declares `"type": "module"`. CommonJS consumers can use dynamic `import()`.
+- **Node.js 22.12+** on the server (every package declares `engines.node: >=22.12.0`). The published bundles run anywhere ES2022 + `Intl.PluralRules` / `Intl.NumberFormat` / `Intl.DateTimeFormat` / `Intl.ListFormat` are available — which is every modern browser and every supported Node version.
+- **ESM only.** Every package declares `"type": "module"`. CommonJS consumers can `require()` any entry: each `exports` entry has a `default` condition, and Node.js 22.12+ loads the ESM build through `require(esm)`. On older runtimes, use dynamic `import()`.

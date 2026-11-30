@@ -39,7 +39,7 @@ Keep your translations as files in your repository, one folder per locale and on
 npm install ilingo @ilingo/fs
 ```
 
-ESM only, Node.js 22 or later (it uses `node:fs`). `ilingo` is a dependency of `@ilingo/fs`, but you import `Ilingo` from it, so install it directly too. [`chokidar`](https://github.com/paulmillr/chokidar) is an optional peer, needed only for [watch mode](#watch-mode-dev-hot-reload). `@ilingo/fs/core` re-exports `ilingo` for setups that want a single import source.
+ESM only, Node.js 22.12 or later (it uses `node:fs`). CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). `ilingo` is a dependency of `@ilingo/fs`, but you import `Ilingo` from it, so install it directly too. [`chokidar`](https://github.com/paulmillr/chokidar) is an optional peer, needed only for [watch mode](#watch-mode-dev-hot-reload). `@ilingo/fs/core` re-exports `ilingo` for setups that want a single import source.
 
 ## Usage
 

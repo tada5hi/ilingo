@@ -11,17 +11,13 @@
         "./package.json": "./package.json",
         ".": {
             "types": "./dist/index.d.mts",
-            "import": "./dist/index.mjs"
+            "import": "./dist/index.mjs",
+            "default": "./dist/index.mjs"
         },
         "./core": {
-            "import": {
-                "types": "./core/index.d.mts",
-                "default": "./core/index.mjs"
-            },
-            "require": {
-                "types": "./core/index.d.ts",
-                "default": "./core/index.js"
-            }
+            "types": "./core/index.d.mts",
+            "import": "./core/index.mjs",
+            "default": "./core/index.mjs"
         }
     },
     "files": [
@@ -39,7 +35,7 @@
         "test:coverage": "cross-env NODE_ENV=test vitest --config test/vitest.config.ts --run --coverage"
     },
     "engines": {
-        "node": ">=22.0.0"
+        "node": ">=22.12.0"
     },
     "keywords": [
         "i18n",

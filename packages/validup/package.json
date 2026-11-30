@@ -11,15 +11,18 @@
         "./package.json": "./package.json",
         ".": {
             "types": "./dist/index.d.ts",
-            "import": "./dist/index.mjs"
+            "import": "./dist/index.mjs",
+            "default": "./dist/index.mjs"
         },
         "./store/memory": {
             "types": "./dist/store/memory.d.ts",
-            "import": "./dist/store/memory.mjs"
+            "import": "./dist/store/memory.mjs",
+            "default": "./dist/store/memory.mjs"
         },
         "./store/loader": {
             "types": "./dist/store/loader.d.ts",
-            "import": "./dist/store/loader.mjs"
+            "import": "./dist/store/loader.mjs",
+            "default": "./dist/store/loader.mjs"
         }
     },
     "files": [
@@ -37,7 +40,7 @@
         "lint:fix": "npm run lint -- --fix"
     },
     "engines": {
-        "node": ">=22.0.0"
+        "node": ">=22.12.0"
     },
     "keywords": [
         "ilingo",

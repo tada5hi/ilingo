@@ -69,6 +69,7 @@
         "test": "npx nx run-many -t test",
         "test:coverage": "npx nx run-many -t test:coverage",
         "size": "size-limit",
+        "smoke:require": "node test/require-smoke.cjs",
         "types:check": "npx nx run-many -t types:check",
         "lint": "eslint",
         "lint:fix": "npm run lint -- --fix",

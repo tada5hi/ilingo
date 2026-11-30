@@ -75,7 +75,7 @@ Because the walk is locale-first, a store registered later never overrides a clo
 npm install ilingo
 ```
 
-ilingo is ESM only and requires Node.js 22 or later on the server. Its runtime dependencies are [`@ebec/core`](https://www.npmjs.com/package/@ebec/core), [`pathtrace`](https://www.npmjs.com/package/pathtrace) and [`smob`](https://www.npmjs.com/package/smob). Add the integration packages from the table above as you need them; each README lists its peer dependencies.
+ilingo is ESM only and requires Node.js 22.12 or later on the server, where CommonJS code can also `require()` it (Node loads the ESM build through `require(esm)`). Its runtime dependencies are [`@ebec/core`](https://www.npmjs.com/package/@ebec/core), [`pathtrace`](https://www.npmjs.com/package/pathtrace) and [`smob`](https://www.npmjs.com/package/smob). Add the integration packages from the table above as you need them; each README lists its peer dependencies.
 
 ## Quick start
 

@@ -36,7 +36,7 @@ Show Vuelidate's failing rules as sentences in the user's language instead of wr
 npm install @ilingo/vuelidate @ilingo/vue ilingo vue @vueuse/core @vuelidate/core
 ```
 
-ESM only. Peer dependencies: `@ilingo/vue`, `ilingo`, `vue`, `@vueuse/core` and `@vuelidate/core`; add `@vuelidate/validators` for the built-in rules used below. The `./core` and `./vue` subpaths re-export `ilingo` and `@ilingo/vue`.
+ESM only. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). Peer dependencies: `@ilingo/vue`, `ilingo`, `vue`, `@vueuse/core` and `@vuelidate/core`; add `@vuelidate/validators` for the built-in rules used below. The `./core` and `./vue` subpaths re-export `ilingo` and `@ilingo/vue`.
 
 ## Usage
 
