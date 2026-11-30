@@ -5,11 +5,11 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import { inject, injectLocale } from '@ilingo/vue';
+import { injectLocale } from '@ilingo/vue';
 import type { UseLocaleReturn } from '@vuecs/locale';
 import { LOCALE_MANAGER_SYMBOL } from '@vuecs/locale';
 import type { App } from 'vue';
-import { effectScope, watch } from 'vue';
+import { effectScope, inject, watch } from 'vue';
 import type { SyncLocaleOptions } from './types.ts';
 
 const active = new WeakMap<App, () => void>();
@@ -39,26 +39,36 @@ export function syncLocale(app: App, options: SyncLocaleOptions = {}): () => voi
         return existing;
     }
 
-    const manager = inject<UseLocaleReturn>(LOCALE_MANAGER_SYMBOL, app);
+    // Resolve both plugins from `app` alone: under another app's
+    // `runWithContext` a plain lookup would fall back to that app.
+    const manager = app.runWithContext(() => inject<UseLocaleReturn | undefined>(LOCALE_MANAGER_SYMBOL, undefined));
 
     if (!manager) {
         return noop;
     }
 
-    const locale = injectLocale(app);
+    const locale = app.runWithContext(() => injectLocale());
     const match = options.match ?? ((value: string) => value);
 
     const scope = effectScope(true);
 
-    scope.run(() => {
-        watch(manager.resolved, (value) => {
-            const next = match(value);
+    try {
+        scope.run(() => {
+            watch(manager.resolved, (value) => {
+                const next = match(value);
 
-            if (next !== undefined && next !== locale.value) {
-                locale.value = next;
-            }
-        }, { immediate: true });
-    });
+                if (next !== undefined && next !== locale.value) {
+                    locale.value = next;
+                }
+            }, { immediate: true });
+        });
+    } catch (e) {
+        // A throw from the first `match` call would leave the watcher
+        // subscribed with no stop handle anyone could reach.
+        scope.stop();
+
+        throw e;
+    }
 
     const stop = () => {
         scope.stop();

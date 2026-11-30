@@ -131,6 +131,7 @@ Some helpers return visible text from a plain function: a date formatter, a stat
 
 ```ts
 import { createTranslate, useTranslate } from '@ilingo/vue';
+import type { App } from 'vue';
 
 // with the app (works anywhere), or useTranslate() in setup() / app.runWithContext()
 export function createStatusLabel(app: App) {

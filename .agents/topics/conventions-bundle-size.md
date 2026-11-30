@@ -10,10 +10,10 @@
 | `ilingo` — `defineCatalog` only | 1.3 kB | 1.11 kB |
 | `ilingo` — `negotiateLocale + parseAcceptLanguage` | 1.7 kB | 1.45 kB |
 | `@ilingo/fs` — full barrel | 4 kB | 3.2 kB |
-| `@ilingo/vue` — full barrel | 2.3 kB | 2.14 kB |
+| `@ilingo/vue` — full barrel | 2.3 kB | 2.16 kB |
 | `@ilingo/vuelidate` — full barrel | 2.5 kB | 2.01 kB |
 | `@ilingo/validup` — core barrel | 2 kB | 910 B |
-| `@ilingo/vuecs` — full barrel | 1 kB | 297 B |
+| `@ilingo/vuecs` — full barrel | 1 kB | 324 B |
 
 The `ilingo` full-barrel budget was raised 6 → 6.5 kB when the synchronous read path (`getSync`, #988) landed: the baseline was already 5.92 kB, and the new public method plus the `SyncUnavailableError` class and its marker plumbing add ~430 B. It moved again to 6.75 kB with the `tsdown` 0.22.1 → 0.22.14 bump (#992), which shifted the emitted bundle by ~140 B with **no** source change — a toolchain measurement, not creep, and worth a little headroom so the next one-line change doesn't sit 10 B from the limit. Both `ilingo` entries moved again — full barrel 6.75 → 7.5 kB and `Ilingo + MemoryStore` 5 → 5.5 kB — when `IlingoError` was rebased on `@ebec/core`'s `BaseError`: that adds ~610 B of base class and marker machinery, net of the hand-rolled marker code it deleted. A deliberate, measured trade of bytes for one error protocol across ilingo / locter / validup. That is the *only* legitimate reason to move a budget — a deliberate feature, measured, in the PR that adds it. Silent creep still fails CI, which is the point.
 

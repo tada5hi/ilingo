@@ -5,8 +5,6 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { Ref } from 'vue';
-import { reactive } from 'vue';
 import type {
     NamespaceTranslationElement,
     TranslationElement,
@@ -30,13 +28,22 @@ import { useTranslation } from './use-translation.ts';
 export function useTranslations<const T extends readonly TranslationElement[]>(
     elements: T,
 ): TranslationsMap<T> {
-    const output: Record<string, Ref<string>> = {};
+    // Own getters on a null-prototype object: every key (even `__proto__`,
+    // which `reactive()` would neither define nor unwrap) reads its ref, so
+    // templates and effects track it.
+    const output: Record<string, string> = Object.create(null);
 
     for (const element of elements) {
-        output[element.key] = useTranslation(element);
+        const value = useTranslation(element);
+
+        Object.defineProperty(output, element.key, {
+            get: () => value.value,
+            enumerable: true,
+            configurable: true,
+        });
     }
 
-    return reactive(output) as unknown as TranslationsMap<T>;
+    return output as TranslationsMap<T>;
 }
 
 /**

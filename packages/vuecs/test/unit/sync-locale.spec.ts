@@ -131,4 +131,34 @@ describe('syncLocale', () => {
         expect(injectLocale(app).value).toEqual('fr');
         expect(writes).toEqual(1);
     });
+
+    it('resolves the plugins only from the given app', () => {
+        const { app: other } = createTestApp();
+        const target = createApp({ render: () => null });
+        target.use(ilingoVue, { locale: 'en' } as any);
+
+        const stop = other.runWithContext(() => syncLocale(target));
+
+        expect(injectLocale(target).value).toEqual('en');
+        stop();
+    });
+
+    it('stops the watcher when the first sync throws', async () => {
+        const { app, manager } = createTestApp();
+        let calls = 0;
+
+        expect(() => syncLocale(app, {
+            match: () => {
+                calls += 1;
+                throw new Error('boom');
+            },
+        })).toThrow('boom');
+
+        manager!.set('fr');
+        await nextTick();
+
+        expect(calls).toEqual(1);
+        expect(syncLocale(app)).not.toBe(undefined);
+        expect(injectLocale(app).value).toEqual('fr');
+    });
 });

@@ -31,7 +31,8 @@ app.mount('#app');
 
 ## Narrowing with `match`
 
-vuecs resolves a full BCP-47 tag (`de-AT`, `pt-BR`), which may not be a locale your catalogs carry. `match(value)` maps it onto one, or returns `undefined` to leave the ilingo locale where it is:
+vuecs resolves a full BCP-47 tag (`de-AT`, `pt-BR`), which may not be a locale your catalogs carry. `match(value)` maps it onto one, or returns `undefined` to leave the ilingo locale where it is. Pass it in the one `syncLocale` call (in place of the plain `syncLocale(app)` above): a second call while the bridge is active returns the first bridge's stop handle and ignores the new options.
+
 
 ```typescript
 const supported = ['en', 'de', 'fr'];

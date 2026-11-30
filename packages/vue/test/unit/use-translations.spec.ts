@@ -143,4 +143,14 @@ describe('useTranslations', () => {
 
         expect(result().save).toEqual('Speichern');
     });
+
+    it('keeps a __proto__ key as an own entry', async () => {
+        const { result } = mountWith(() => useTranslations([
+            { namespace: 'app', key: '__proto__' },
+        ] as const));
+        await flushPromises();
+
+        expect(Object.hasOwn(result(), '__proto__')).toBe(true);
+        expect(result()['__proto__']).toEqual('app.__proto__');
+    });
 });
