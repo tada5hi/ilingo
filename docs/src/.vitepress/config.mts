@@ -74,6 +74,7 @@ export default defineConfig({
                     { text: 'Vuelidate', link: '/integrations/vuelidate' },
                     { text: 'Validup', link: '/integrations/validup' },
                     { text: 'Validup (Vue)', link: '/integrations/validup-vue' },
+                    { text: 'vuecs Locale', link: '/integrations/vuecs' },
                 ],
             }],
             '/recipes/': [{

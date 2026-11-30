@@ -1,6 +1,6 @@
 # ilingo — Agent Guide
 
-ilingo is a lightweight TypeScript library for translation and internationalization (i18n). The repository is an npm-workspaces monorepo of four publishable packages plus a docs site: a framework-agnostic core (`ilingo`), a file-system store adapter (`@ilingo/fs`), a Vue 3 plugin (`@ilingo/vue`), a Vuelidate-message adapter (`@ilingo/vuelidate`), and a private VitePress site at `docs/` (`@ilingo/docs`).
+ilingo is a lightweight TypeScript library for translation and internationalization (i18n). The repository is an npm-workspaces monorepo of seven publishable packages plus a docs site: a framework-agnostic core (`ilingo`), a file-system store adapter (`@ilingo/fs`), a Vue 3 plugin (`@ilingo/vue`), a Vuelidate-message adapter (`@ilingo/vuelidate`), a validup-message adapter and its Vue layer (`@ilingo/validup`, `@ilingo/validup-vue`), a `@vuecs/locale` bridge (`@ilingo/vuecs`), and a private VitePress site at `docs/` (`@ilingo/docs`).
 
 ## Quick Reference
 
@@ -20,13 +20,13 @@ npm run types:check           # attw on every packed package (run after build)
 - **Package manager**: npm (workspaces)
 - **Build orchestration**: Nx (`nx.json`, cacheable: `build`, `lint`, `test`)
 - **Bundler**: tsdown (Rolldown + Oxc). `@ilingo/vue` adds `unplugin-vue/rolldown` to compile `.vue` SFCs
-- **Type declarations**: `.ts`-only packages (`ilingo`, `@ilingo/fs`, `@ilingo/validup`) split `build:js` (tsdown, `dts: false`) from `build:types` (`tsc --declaration --emitDeclarationOnly -p tsconfig.build.json`) and emit per-file `.d.ts`. Vue packages (`@ilingo/vue`, `@ilingo/vuelidate`, `@ilingo/validup-vue`) build with plain `tsdown`, which bundles one `.d.mts` per entry through rolldown-plugin-dts running vue-tsc (`dts: { tsc: { vue: true } }`)
+- **Type declarations**: `.ts`-only packages (`ilingo`, `@ilingo/fs`, `@ilingo/validup`) split `build:js` (tsdown, `dts: false`) from `build:types` (`tsc --declaration --emitDeclarationOnly -p tsconfig.build.json`) and emit per-file `.d.ts`. Vue packages (`@ilingo/vue`, `@ilingo/vuelidate`, `@ilingo/validup-vue`, `@ilingo/vuecs`) build with plain `tsdown`, which bundles one `.d.mts` per entry through rolldown-plugin-dts running vue-tsc (`dts: { tsc: { vue: true } }`)
 - **Relative imports** in `packages/*/src` carry an explicit extension (`./a.ts`, `./dir/index.ts`) so declarations resolve under nodenext (#1077); ESLint enforces it, `types:check` (attw, in CI) verifies every `exports` entry
 - **Test runner**: Vitest 5 (config at `packages/<pkg>/test/vitest.config.ts`)
 - **Linter**: ESLint 10 flat config via `@tada5hi/eslint-config` factory (`vue: true`, `typescript: true`)
 - **Releases**: release-please opens the version-bump PR; merging it triggers `tada5hi/monoship@v2` which publishes any workspace whose `version` is not yet on the registry (OIDC trusted publishing, no `NPM_TOKEN` needed)
 
-Apps do not exist in this repo. All four workspaces under `packages/` are publishable libraries. The `docs/` workspace is private (never published) and hosts the VitePress site that ships to GitHub Pages via `.github/workflows/docs.yml`.
+Apps do not exist in this repo. All seven workspaces under `packages/` are publishable libraries. The `docs/` workspace is private (never published) and hosts the VitePress site that ships to GitHub Pages via `.github/workflows/docs.yml`.
 
 ## Documentation
 
@@ -37,7 +37,7 @@ The docs site at `docs/` (`@ilingo/docs`) is a VitePress 1.x app. Run it locally
 ## Detailed Guides
 
 
-- **[Project Structure](.agents/structure.md)** — Workspace layout, the four packages, and how they depend on each other
+- **[Project Structure](.agents/structure.md)**: workspace layout, the seven packages, and how they depend on each other
 - **[Architecture](.agents/architecture.md)** — `IStore` port + `MemoryStore`/`FSStore` adapters, the `Ilingo` orchestrator, Vue plugin install flow
 - **[Testing](.agents/testing.md)** — Vitest setup, per-package `test/unit/` and `test/data/` layout, what is covered today
 - **[Conventions](.agents/conventions.md)** — ESLint config, Conventional Commits + commitlint, Husky, release-please, tsdown build

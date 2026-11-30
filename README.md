@@ -67,6 +67,7 @@ Because the walk is locale-first, a store registered later never overrides a clo
 | [`@ilingo/vuelidate`](./packages/vuelidate) | [![npm](https://img.shields.io/npm/v/@ilingo/vuelidate)](https://www.npmjs.com/package/@ilingo/vuelidate) | Localized Vuelidate validator messages (EN / DE / FR / ES) and the `<IVuelidate>` component |
 | [`@ilingo/validup`](./packages/validup) | [![npm](https://img.shields.io/npm/v/@ilingo/validup)](https://www.npmjs.com/package/@ilingo/validup) | Translates [validup](https://www.npmjs.com/package/validup) issues, with EN / DE / FR / ES catalogs for the built-in issue codes. No Vue dependency |
 | [`@ilingo/validup-vue`](./packages/validup-vue) | [![npm](https://img.shields.io/npm/v/@ilingo/validup-vue)](https://www.npmjs.com/package/@ilingo/validup-vue) | Vue 3 layer for `@ilingo/validup`: composables and the `<IValidup>`, `<IValidupT>` and `<IFieldValidation>` components |
+| [`@ilingo/vuecs`](./packages/vuecs) | [![npm](https://img.shields.io/npm/v/@ilingo/vuecs)](https://www.npmjs.com/package/@ilingo/vuecs) | `syncLocale()`: keeps the `@ilingo/vue` locale in sync with the [`@vuecs/locale`](https://www.npmjs.com/package/@vuecs/locale) manager |
 
 ## Installation
 

@@ -7,7 +7,7 @@
 - **Fixtures**: `packages/<pkg>/test/data/` — real locale files loaded at test time (no mocking of the filesystem)
 - **Config**: `packages/<pkg>/test/vitest.config.ts` per package; the test script (`vitest --config test/vitest.config.ts --run`) sets `NODE_ENV=test` via `cross-env`. Coverage is configured but not enforced via thresholds.
 
-`ilingo`, `@ilingo/fs` and `@ilingo/vue` have unit suites; `@ilingo/vuelidate` ships a `playground/` Vite app instead — manual verification through the playground is the convention there. The Vue suite additionally renders through **`@vue/server-renderer`** (`ssr.spec.ts`, declared devDep) because the SSR-first-render contract cannot be observed via `@vue/test-utils` `mount` alone: the bug class it guards (#988) only appears when markup is produced by `renderToString` and then hydrated.
+`ilingo`, `@ilingo/fs`, `@ilingo/vue`, `@ilingo/validup`, `@ilingo/validup-vue` and `@ilingo/vuecs` have unit suites; `@ilingo/vuelidate` ships a `playground/` Vite app instead; manual verification through the playground is the convention there. The Vue suite additionally renders through **`@vue/server-renderer`** (`ssr.spec.ts`, declared devDep) because the SSR-first-render contract cannot be observed via `@vue/test-utils` `mount` alone: the bug class it guards (#988) only appears when markup is produced by `renderToString` and then hydrated.
 
 ## Running Tests
 
@@ -84,6 +84,7 @@ Each `test/vitest.config.ts` carries a `coverage.thresholds` block. The floors a
 | `ilingo` | 90 | 80 | 85 | 90 |
 | `@ilingo/fs` | 85 | 60 | 80 | 85 |
 | `@ilingo/vue` | 75 | 65 | 75 | 75 |
+| `@ilingo/vuecs` | 75 | 65 | 75 | 75 |
 
 `@ilingo/vuelidate` has no unit suite (playground only); skipped.
 

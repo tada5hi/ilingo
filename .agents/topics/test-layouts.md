@@ -43,6 +43,11 @@ unit/
 ├── scope.spec.ts               # useTranslation outside a component: no onScopeDispose warning,
                                 #   caller-owned effectScope().stop() releases subscriptions (#1075)
 ├── scoped-catalog.spec.ts      # useScopedCatalog — same-component t, descendant provide, no-leak, fallback
+├── use-translate.spec.ts       # createTranslate[Sync] / useTranslate[Sync]: call-time locale, ctx.locale
+                                #   override, placeholder for a miss and SyncUnavailableError, other errors
+                                #   rethrow/reject, sync miss starts a background load of a lazy store
+├── use-translations.spec.ts    # useTranslations / useTranslationsForNamespace: const-tuple map typing
+                                #   (expectTypeOf), data-ref and locale reactivity, sync first render
 └── ssr.spec.ts                 # @vue/server-renderer: SSR markup carries the translation for
                                 #   useTranslation / <ITranslateT> / useScopedCatalog, placeholder
                                 #   for a cold LoaderStore, and hydration produces no mismatch (#988)
@@ -87,3 +92,13 @@ validup-vue/test/unit/
 ```
 
 The first-render tests deliberately assert **before** `await flush()` — that is the whole contract. A test that flushes first cannot distinguish a seeded value from an async one.
+
+### `packages/vuecs/test/`
+
+```text
+unit/
+└── sync-locale.spec.ts         # syncLocale against a real @vuecs/locale install (persist: false):
+                                #   immediate sync, follows set(), match narrowing, undefined keeps
+                                #   the locale, one-way, no-op without vuecs, stop() / app.unmount(),
+                                #   a second call returns the first stop handle
+```

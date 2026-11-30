@@ -129,6 +129,49 @@ const label = app.runWithContext(() => scope.run(() => useTranslation({ namespac
 scope.stop();
 ```
 
+## Batch translations
+
+`useTranslations(elements)` resolves many keys at once and returns one reactive map keyed by each element's `key`, read as `t.save` in script and template. `useTranslationsForNamespace(namespace, elements)` does the same for elements that share a namespace. Pass the elements as a `const` tuple, so `t.saev` is a type error:
+
+```ts
+import { ref } from 'vue';
+import { useTranslations, useTranslationsForNamespace } from '@ilingo/vue';
+
+const count = ref(2);
+const t = useTranslationsForNamespace('app', [
+    { key: 'save' },
+    { key: 'items', data: { count } },
+] as const);
+
+t.save;  // 'Save'
+t.items; // '2 items', and '3 items' after count.value = 3
+
+const labels = useTranslations([
+    { namespace: 'app', key: 'save' },
+    { namespace: 'form', key: 'name' },
+] as const);
+```
+
+Every entry is a `useTranslation`, so the first render is seeded synchronously, `data` / `count` refs and the locale stay reactive, and cleanup follows the active effect scope. Elements that share a `key` overwrite each other: the last one wins.
+
+## Lookups for plain functions
+
+Helpers that return visible text outside a template (a formatter, a status label) cannot hold a `Ref`. `useTranslate()` returns an async `(ctx) => Promise<string>` over the injected instance and the **current** locale value; it awaits store I/O, so lazy stores resolve the real string. `useTranslateSync()` returns a synchronous `(ctx) => string` for code that cannot await. `createTranslate(instance, locale)` / `createTranslateSync(instance, locale)` build the same functions from an explicit `IIlingo` and a locale `Ref`, getter or string:
+
+```ts
+import { createTranslateSync, useTranslate, useTranslateSync } from '@ilingo/vue';
+
+const translate = useTranslate(); // in setup(), under app.runWithContext(), or useTranslate(app)
+await translate({ namespace: 'app', key: 'save' }); // 'Save'
+
+const translateSync = useTranslateSync();
+translateSync({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' while a lazy store loads
+
+const translateFor = createTranslateSync(ilingo, () => locale.value);
+```
+
+The locale is read on each call unless `ctx.locale` is given. A missing key gives the `<namespace>.<key>` placeholder. `createTranslate` rejects with any store or formatter error. `createTranslateSync` rethrows those too, but returns the placeholder for a `SyncUnavailableError` and starts the async lookup in the background, so a lazy store (a `LoaderStore`, a remote adapter) loads that namespace and a later call returns the real string. The value it already returned does not update, and a failed background load is dropped.
+
 ## Install input
 
 `install(app, input?)` (also the plugin's default export, so `app.use(plugin, input)` works) accepts:

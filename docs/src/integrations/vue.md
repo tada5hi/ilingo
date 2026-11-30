@@ -92,6 +92,66 @@ scope.stop();
 
 Without a scope the ref still works, but its subscriptions live as long as the stores do.
 
+## Batch translations: `useTranslations`
+
+A component with ten strings does not need ten `useTranslation` calls. `useTranslations(elements)` takes the same contexts and returns one reactive map keyed by each element's `key`; `useTranslationsForNamespace(namespace, elements)` takes the namespace once:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useTranslations, useTranslationsForNamespace } from '@ilingo/vue';
+
+const count = ref(2);
+const t = useTranslationsForNamespace('app', [
+    { key: 'save' },
+    { key: 'items', data: { count } },
+] as const);
+
+const labels = useTranslations([
+    { namespace: 'app', key: 'cancel' },
+    { namespace: 'form', key: 'name' },
+] as const);
+</script>
+
+<template>
+    <button>{{ t.save }}</button>
+    <p>{{ t.items }}</p>
+    <label>{{ labels.name }}</label>
+</template>
+```
+
+- The map is typed from the `const` tuple (`TranslationsMap<T>`), so `t.saev` is a type error.
+- Each entry is a `useTranslation`: the first render is [seeded synchronously](#the-first-render-is-not-a-placeholder), `data` / `count` refs and the locale stay reactive, invalidation re-runs the entry, and cleanup follows the active effect scope (same rules as [outside a component](#calling-it-outside-a-component)).
+- Elements that share a `key` (the same key in two namespaces) overwrite each other: the last one wins.
+- Read entries off the map (`t.save`); destructuring (`const { save } = t`) copies the current string and loses reactivity.
+
+## Lookups for plain functions: `useTranslate` / `useTranslateSync`
+
+Some helpers return visible text from a plain function: a date formatter, a status label, a table column definition. They cannot hold a `Ref`. Two lookups over the injected instance and the locale value **at call time** cover them, named like [`get` / `getSync`](../guide/stores#synchronous-reads-getsync):
+
+- `useTranslate()` returns `(ctx: GetContext) => Promise<string>`. It awaits store I/O, so a lazy store resolves the real translation. Any store or formatter error rejects.
+- `useTranslateSync()` returns `(ctx: GetContext) => string`, for code that cannot await.
+
+`createTranslate(instance, locale)` and `createTranslateSync(instance, locale)` build the same functions from an explicit `IIlingo` and a locale `Ref`, getter or string:
+
+```ts
+import { createTranslate, useTranslateSync } from '@ilingo/vue';
+import type { App } from 'vue';
+
+// with the app (works anywhere), or useTranslateSync() in setup() / app.runWithContext()
+export function createStatusLabel(app: App) {
+    const translate = useTranslateSync(app);
+
+    return (status: 'open' | 'closed') => translate({ namespace: 'status', key: status });
+}
+
+// without Vue's injection context, awaiting a lazy store
+const translate = createTranslate(ilingo, () => locale.value);
+const label = await translate({ namespace: 'status', key: 'open' });
+```
+
+A missing key gives the `<namespace>.<key>` placeholder in both. The sync lookup reads through [`Ilingo.getSync()`](../guide/stores#synchronous-reads-getsync) and rethrows any store or formatter error (a plain helper is not on the mount path, so there is no reason to swallow it), with one exception: a `SyncUnavailableError` (the store cannot answer without I/O) returns the placeholder and starts the async lookup in the background. A lazy store (a `LoaderStore`, a remote adapter) then loads that namespace, and a later call returns the real string. The value already returned does not update, and a failed background load is dropped; use `useTranslate` where the caller can await. Pass `ctx.locale` to override the current locale for one call.
+
 ## `<ITranslate>` component
 
 For inline use:
