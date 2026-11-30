@@ -70,7 +70,7 @@
     "devDependencies": {
         "ilingo": "^6.2.2",
         "validup": "^2.0.2",
-        "vite": "^8.3.8"
+        "vite": "^8.4.0"
     },
     "peerDependencies": {
         "ilingo": "^6.2.2",
