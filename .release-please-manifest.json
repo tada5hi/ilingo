@@ -1,9 +1,9 @@
 {
-    "packages/ilingo": "6.2.2",
-    "packages/fs": "6.1.3",
-    "packages/vue": "6.1.3",
-    "packages/vuelidate": "7.1.4",
-    "packages/validup": "1.2.2",
-    "packages/validup-vue": "1.2.3",
-    "packages/vuecs": "0.0.0"
+    "packages/ilingo": "6.2.3",
+    "packages/fs": "6.1.4",
+    "packages/vue": "6.2.0",
+    "packages/vuelidate": "7.1.5",
+    "packages/validup": "1.2.3",
+    "packages/validup-vue": "1.2.4",
+    "packages/vuecs": "0.1.0"
 }
