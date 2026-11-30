@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.3](https://github.com/tada5hi/ilingo/compare/validup-v1.2.2...validup-v1.2.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* emit declarations that resolve under nodenext ([#1084](https://github.com/tada5hi/ilingo/issues/1084)) ([1040e36](https://github.com/tada5hi/ilingo/commit/1040e36a0635a6e67082a111100de1de24064bb6))
+* let commonjs require() load every package entry ([#1092](https://github.com/tada5hi/ilingo/issues/1092)) ([da1b6ed](https://github.com/tada5hi/ilingo/commit/da1b6edbf0eef01d5290a951b35be29679d35941))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * ilingo bumped from ^6.2.2 to ^6.2.3
+  * peerDependencies
+    * ilingo bumped from ^6.2.2 to ^6.2.3
+
 ## [1.2.2](https://github.com/tada5hi/ilingo/compare/validup-v1.2.1...validup-v1.2.2) (2026-11-20)
 
 
