@@ -78,7 +78,7 @@ The runtime dependencies are [`@ebec/core`](https://www.npmjs.com/package/@ebec/
 npm install ilingo
 ```
 
-ESM only. Node.js 22 or later on the server; the package has no Node-specific imports, and CI smoke-tests the build under Node and Bun.
+ESM only. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). Node.js 22.12 or later on the server; the package has no Node-specific imports, and CI smoke-tests the build under Node and Bun.
 
 ## Usage
 

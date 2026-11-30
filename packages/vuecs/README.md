@@ -24,7 +24,7 @@ An app that uses `@vuecs/locale` as the source of truth for the locale (browser 
 npm install @ilingo/vuecs @ilingo/vue @vuecs/locale vue
 ```
 
-ESM only. `@ilingo/vue`, `@vuecs/locale` and `vue` are peer dependencies (`@vuecs/locale` itself needs `@vuecs/core` and `@vueuse/core`).
+ESM only. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). `@ilingo/vue`, `@vuecs/locale` and `vue` are peer dependencies (`@vuecs/locale` itself needs `@vuecs/core` and `@vueuse/core`).
 
 ## Usage
 

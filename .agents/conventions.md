@@ -156,7 +156,7 @@ Conventional Commits, validated by commitlint:
 - One `dist/` per package, gitignored.
 - `dist/index.mjs`: single ES-module bundle per entry, produced by tsdown.
 - Declarations: per-file `.d.ts` mirroring `src/` for `.ts`-only packages (`dist/store/memory.d.ts` next to the bundled `dist/store/memory.mjs`), one bundled `.d.mts` per entry for Vue packages.
-- The `core/` / `vue/` subpath shims nest conditions (`import`: `index.d.mts` + `index.mjs`; `require`: `index.d.ts` + `index.js`): the shim directory is not `"type": "module"`, so a lone `index.d.ts` reads as CommonJS.
+- Every `exports` entry is `{ types, import, default }`, with `import` and `default` pointing at the same `.mjs`. There is no CommonJS build: `default` is what lets `require()` match the entry, and Node.js 22.12+ (`engines.node`) loads the ESM file through `require(esm)`. `npm run smoke:require` (CI, Node smoke job) requires every entry of every package. The `core/` / `vue/` subpath shims are ESM-only re-exports (`index.mjs` + `index.d.mts`).
 - Source maps are emitted (`sourcemap: true` in `tsdown.config.ts`).
 - The `files` field in each `package.json` controls what is published — `dist/` plus any pre-built subpath dirs (`core/`, `vue/`).
 

@@ -45,7 +45,7 @@ These are micro-benchmarks — read the [caveats](../performance#caveats). Per-c
 |---|---|---|
 | Maturity | newer, smaller community | since 2011, very large community |
 | Core size (min + gzip) | ~6.0 kB | ~13.2 kB |
-| Module format | ESM-only | ESM + CJS |
+| Module format | ESM-only (`require()` via Node 22.12+ `require(esm)`) | ESM + CJS |
 | TypeScript | first-party (TS source) | first-party types |
 | Plural rules | `Intl.PluralRules` | `Intl.PluralRules` (v21+) |
 | Number / date / list format | `Intl.*`, built-in | `Intl.*`, built-in (v21.3+) |

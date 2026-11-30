@@ -41,7 +41,7 @@ Use [ilingo](https://www.npmjs.com/package/ilingo) in a Vue 3 app without wiring
 npm install @ilingo/vue ilingo vue @vueuse/core
 ```
 
-ESM only. Peer dependencies: `ilingo` ^6.2.1, `vue` ^3.5.45 and `@vueuse/core` ^14.4.0 or ^15.0.0. `@ilingo/vue/core` re-exports `ilingo`.
+ESM only. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). Peer dependencies: `ilingo` ^6.2.1, `vue` ^3.5.45 and `@vueuse/core` ^14.4.0 or ^15.0.0. `@ilingo/vue/core` re-exports `ilingo`.
 
 ## Usage
 

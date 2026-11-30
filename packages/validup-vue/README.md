@@ -36,7 +36,7 @@ The package provides the install hook, five composables, the `<IValidup>` / `<IV
 npm install @ilingo/validup-vue @ilingo/validup @ilingo/vue ilingo validup @validup/vue vue @vueuse/core
 ```
 
-ESM only. Every package in the command except `@ilingo/validup-vue` itself is a peer dependency; `@ebec/core` comes along as a regular dependency.
+ESM only. CommonJS code can `require()` it on Node.js 22.12 or later (Node loads the ESM build through `require(esm)`). Every package in the command except `@ilingo/validup-vue` itself is a peer dependency; `@ebec/core` comes along as a regular dependency.
 
 ## Quick start
 

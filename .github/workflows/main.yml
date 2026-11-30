@@ -115,5 +115,7 @@ jobs:
                     bun-version: latest
             -   if: matrix.runtime == 'node'
                 run: node packages/ilingo/test/smoke.mjs
+            -   if: matrix.runtime == 'node'
+                run: npm run smoke:require
             -   if: matrix.runtime == 'bun'
                 run: bun packages/ilingo/test/smoke.mjs

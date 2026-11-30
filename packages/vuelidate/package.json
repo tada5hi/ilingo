@@ -11,35 +11,28 @@
         "./package.json": "./package.json",
         ".": {
             "types": "./dist/index.d.mts",
-            "import": "./dist/index.mjs"
+            "import": "./dist/index.mjs",
+            "default": "./dist/index.mjs"
         },
         "./store/memory": {
             "types": "./dist/store/memory.d.mts",
-            "import": "./dist/store/memory.mjs"
+            "import": "./dist/store/memory.mjs",
+            "default": "./dist/store/memory.mjs"
         },
         "./store/loader": {
             "types": "./dist/store/loader.d.mts",
-            "import": "./dist/store/loader.mjs"
+            "import": "./dist/store/loader.mjs",
+            "default": "./dist/store/loader.mjs"
         },
         "./core": {
-            "import": {
-                "types": "./core/index.d.mts",
-                "default": "./core/index.mjs"
-            },
-            "require": {
-                "types": "./core/index.d.ts",
-                "default": "./core/index.js"
-            }
+            "types": "./core/index.d.mts",
+            "import": "./core/index.mjs",
+            "default": "./core/index.mjs"
         },
         "./vue": {
-            "import": {
-                "types": "./vue/index.d.mts",
-                "default": "./vue/index.mjs"
-            },
-            "require": {
-                "types": "./vue/index.d.ts",
-                "default": "./vue/index.js"
-            }
+            "types": "./vue/index.d.mts",
+            "import": "./vue/index.mjs",
+            "default": "./vue/index.mjs"
         }
     },
     "files": [
@@ -56,7 +49,7 @@
         "lint:fix": "npm run lint -- --fix"
     },
     "engines": {
-        "node": ">=22.0.0"
+        "node": ">=22.12.0"
     },
     "keywords": [
         "i18n",
