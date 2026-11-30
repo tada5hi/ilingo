@@ -154,20 +154,23 @@ const labels = useTranslations([
 
 Every entry is a `useTranslation`, so the first render is seeded synchronously, `data` / `count` refs and the locale stay reactive, and cleanup follows the active effect scope. Elements that share a `key` overwrite each other: the last one wins.
 
-## Synchronous lookup for plain functions
+## Lookups for plain functions
 
-`useTranslate()` returns a synchronous `(ctx) => string` over the injected instance and the **current** locale value, for helpers that return visible text outside a template (a formatter, a status label). `createTranslate(instance, locale)` builds the same function from an explicit `IIlingo` and a locale `Ref`, getter or string:
+Helpers that return visible text outside a template (a formatter, a status label) cannot hold a `Ref`. `useTranslate()` returns an async `(ctx) => Promise<string>` over the injected instance and the **current** locale value; it awaits store I/O, so lazy stores resolve the real string. `useTranslateSync()` returns a synchronous `(ctx) => string` for code that cannot await. `createTranslate(instance, locale)` / `createTranslateSync(instance, locale)` build the same functions from an explicit `IIlingo` and a locale `Ref`, getter or string:
 
 ```ts
-import { createTranslate, useTranslate } from '@ilingo/vue';
+import { createTranslateSync, useTranslate, useTranslateSync } from '@ilingo/vue';
 
 const translate = useTranslate(); // in setup(), under app.runWithContext(), or useTranslate(app)
-translate({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' if the store can't answer synchronously
+await translate({ namespace: 'app', key: 'save' }); // 'Save'
 
-const translateFor = createTranslate(ilingo, () => locale.value);
+const translateSync = useTranslateSync();
+translateSync({ namespace: 'app', key: 'save' }); // 'Save', or 'app.save' while a lazy store loads
+
+const translateFor = createTranslateSync(ilingo, () => locale.value);
 ```
 
-The locale is read on each call unless `ctx.locale` is given. A missing key and a `SyncUnavailableError` both return the `<namespace>.<key>` placeholder; any other store or formatter error is rethrown. It never starts I/O itself: a lazy store (a `LoaderStore`, a remote adapter) keeps returning the placeholder for a namespace until something loads it, so warm those first (`await ilingo.get(...)` for each locale and namespace the helper uses, or render a `useTranslation` for it).
+The locale is read on each call unless `ctx.locale` is given. A missing key gives the `<namespace>.<key>` placeholder. `createTranslate` rejects with any store or formatter error. `createTranslateSync` rethrows those too, but returns the placeholder for a `SyncUnavailableError` and starts the async lookup in the background, so a lazy store (a `LoaderStore`, a remote adapter) loads that namespace and a later call returns the real string. The value it already returned does not update, and a failed background load is dropped.
 
 ## Install input
 

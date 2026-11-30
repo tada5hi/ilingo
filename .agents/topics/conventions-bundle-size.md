@@ -10,7 +10,7 @@
 | `ilingo` — `defineCatalog` only | 1.3 kB | 1.11 kB |
 | `ilingo` — `negotiateLocale + parseAcceptLanguage` | 1.7 kB | 1.45 kB |
 | `@ilingo/fs` — full barrel | 4 kB | 3.2 kB |
-| `@ilingo/vue` — full barrel | 2.3 kB | 2.16 kB |
+| `@ilingo/vue` — full barrel | 2.3 kB | 2.23 kB |
 | `@ilingo/vuelidate` — full barrel | 2.5 kB | 2.01 kB |
 | `@ilingo/validup` — core barrel | 2 kB | 910 B |
 | `@ilingo/vuecs` — full barrel | 1 kB | 324 B |

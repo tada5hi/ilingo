@@ -15,11 +15,18 @@ export type UseScopedCatalogResult = {
 };
 
 /**
- * A synchronous lookup returned by `createTranslate` / `useTranslate`: the
- * translation, or `<namespace>.<key>` for a missing key and while a store
- * still needs I/O.
+ * A lookup returned by `createTranslate` / `useTranslate`: resolves the
+ * translation (awaiting any store I/O), or `<namespace>.<key>` for a missing
+ * key.
  */
-export type TranslateFn = (ctx: GetContext) => string;
+export type TranslateFn = (ctx: GetContext) => Promise<string>;
+
+/**
+ * A synchronous lookup returned by `createTranslateSync` /
+ * `useTranslateSync`: the translation, or `<namespace>.<key>` for a missing
+ * key and while a store still needs I/O.
+ */
+export type TranslateSyncFn = (ctx: GetContext) => string;
 
 /**
  * One entry of `useTranslations`: the same shape `useTranslation` takes

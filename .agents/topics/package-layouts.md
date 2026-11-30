@@ -121,8 +121,8 @@ src/
     ├── index.ts
     ├── instance.ts           # provideIlingo / injectIlingo / injectIlingoSafe
     ├── locale.ts             # provideLocale / injectLocale / injectLocaleSafe (Ref<string>)
-    ├── types.ts              # UseScopedCatalogResult, TranslateFn, TranslationElement, NamespaceTranslationElement, TranslationsMap
-    ├── use-translate.ts      # createTranslate(instance, locale) / useTranslate(app?): sync (ctx) => string over getSync
+    ├── types.ts              # UseScopedCatalogResult, TranslateFn, TranslateSyncFn, TranslationElement, NamespaceTranslationElement, TranslationsMap
+    ├── use-translate.ts      # createTranslate / useTranslate (async, get) and createTranslateSync / useTranslateSync (getSync, background load on SyncUnavailableError)
     ├── use-translation.ts    # useTranslation(ctx): Ref<string> via computedAsync
     ├── use-translations.ts   # useTranslations / useTranslationsForNamespace: reactive map of useTranslation keyed by `key`
     ├── use-scoped-catalog.ts # useScopedCatalog({ messages }) → { instance, t } + provides scoped Ilingo
@@ -132,7 +132,7 @@ test/                         # happy-dom + @vue/test-utils via vitest
     ├── component-t.spec.ts   # <ITranslateT> rendering (slots, vars, fragments, error paths)
     ├── directive-t.spec.ts   # v-t directive (string/object bindings, reactive locale, opt-out)
     ├── scoped-catalog.spec.ts# useScopedCatalog (same-component t, descendant provide, no-leak, fallback)
-    ├── use-translate.spec.ts # createTranslate / useTranslate (call-time locale, placeholder, rethrow)
+    ├── use-translate.spec.ts # createTranslate[Sync] / useTranslate[Sync] (call-time locale, placeholder, rethrow, background load)
     ├── use-translations.spec.ts # useTranslations / useTranslationsForNamespace (map typing, reactivity, seeding)
     └── ssr.spec.ts           # renderToString writes real translations (#988) + hydrates without mismatch
 playground/                   # local Vue app for manual testing (vite dev)

@@ -43,8 +43,9 @@ unit/
 ├── scope.spec.ts               # useTranslation outside a component: no onScopeDispose warning,
                                 #   caller-owned effectScope().stop() releases subscriptions (#1075)
 ├── scoped-catalog.spec.ts      # useScopedCatalog — same-component t, descendant provide, no-leak, fallback
-├── use-translate.spec.ts       # createTranslate / useTranslate: call-time locale, ctx.locale override,
-                                #   placeholder for a miss and SyncUnavailableError, other errors rethrow
+├── use-translate.spec.ts       # createTranslate[Sync] / useTranslate[Sync]: call-time locale, ctx.locale
+                                #   override, placeholder for a miss and SyncUnavailableError, other errors
+                                #   rethrow/reject, sync miss starts a background load of a lazy store
 ├── use-translations.spec.ts    # useTranslations / useTranslationsForNamespace: const-tuple map typing
                                 #   (expectTypeOf), data-ref and locale reactivity, sync first render
 └── ssr.spec.ts                 # @vue/server-renderer: SSR markup carries the translation for

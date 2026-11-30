@@ -11,6 +11,7 @@ export * from './use-scoped-catalog.ts';
 export type {
     NamespaceTranslationElement,
     TranslateFn,
+    TranslateSyncFn,
     TranslationElement,
     TranslationsMap,
     UseScopedCatalogResult,

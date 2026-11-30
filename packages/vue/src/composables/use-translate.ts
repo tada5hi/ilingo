@@ -5,40 +5,74 @@
  * view the LICENSE file that was distributed with this source code.
  */
 
-import type { IIlingo } from 'ilingo';
+import type { GetContext, IIlingo } from 'ilingo';
 import { isSyncUnavailableError } from 'ilingo';
 import type { App, MaybeRefOrGetter } from 'vue';
 import { toValue } from 'vue';
 import { injectIlingo } from './instance.ts';
 import { injectLocale } from './locale.ts';
-import type { TranslateFn } from './types.ts';
+import type { TranslateFn, TranslateSyncFn } from './types.ts';
+
+function resolveContext(ctx: GetContext, locale: MaybeRefOrGetter<string>): GetContext {
+    return {
+        ...ctx,
+        locale: ctx.locale ?? toValue(locale),
+    };
+}
+
+function toPlaceholder(ctx: GetContext): string {
+    return `${ctx.namespace}.${ctx.key}`;
+}
 
 /**
- * Build a synchronous lookup over an `IIlingo` instance, for plain
- * functions that return visible text (a formatter, a status label).
+ * Build a lookup over an `IIlingo` instance for plain (async) functions:
+ * it awaits store I/O, so a lazy store (a `LoaderStore`, a remote adapter)
+ * resolves the real translation.
  *
  * The locale is read when the function is called, not when it is created,
- * unless `ctx.locale` is given. A missing key and a `SyncUnavailableError`
- * both yield the `<namespace>.<key>` placeholder; any other store or
- * formatter error is rethrown.
+ * unless `ctx.locale` is given. A missing key resolves to the
+ * `<namespace>.<key>` placeholder; a store or formatter error rejects.
  */
 export function createTranslate(
     instance: IIlingo,
     locale: MaybeRefOrGetter<string>,
 ): TranslateFn {
+    return async (ctx) => {
+        const value = await instance.get(resolveContext(ctx, locale));
+
+        return value || toPlaceholder(ctx);
+    };
+}
+
+/**
+ * Build a synchronous lookup over an `IIlingo` instance, for plain
+ * functions that must return visible text right away (a formatter, a
+ * status label).
+ *
+ * The locale is read when the function is called, not when it is created,
+ * unless `ctx.locale` is given. A missing key and a `SyncUnavailableError`
+ * both yield the `<namespace>.<key>` placeholder; any other store or
+ * formatter error is rethrown.
+ *
+ * On a `SyncUnavailableError` it starts the asynchronous lookup in the
+ * background, so a lazy store loads that namespace and a later call
+ * answers. The value already returned does not update; a failed background
+ * load is dropped (use {@link createTranslate} to see it).
+ */
+export function createTranslateSync(
+    instance: IIlingo,
+    locale: MaybeRefOrGetter<string>,
+): TranslateSyncFn {
     return (ctx) => {
-        const placeholder = `${ctx.namespace}.${ctx.key}`;
+        const resolved = resolveContext(ctx, locale);
 
         try {
-            const value = instance.getSync({
-                ...ctx,
-                locale: ctx.locale ?? toValue(locale),
-            });
-
-            return value || placeholder;
+            return instance.getSync(resolved) || toPlaceholder(ctx);
         } catch (e) {
             if (isSyncUnavailableError(e)) {
-                return placeholder;
+                instance.get(resolved).catch(() => undefined);
+
+                return toPlaceholder(ctx);
             }
 
             throw e;
@@ -52,4 +86,12 @@ export function createTranslate(
  */
 export function useTranslate(app?: App): TranslateFn {
     return createTranslate(injectIlingo(app), injectLocale(app));
+}
+
+/**
+ * {@link createTranslateSync} over the injected instance and locale. Call it
+ * in `setup()`, under `app.runWithContext()`, or pass the `app`.
+ */
+export function useTranslateSync(app?: App): TranslateSyncFn {
+    return createTranslateSync(injectIlingo(app), injectLocale(app));
 }
