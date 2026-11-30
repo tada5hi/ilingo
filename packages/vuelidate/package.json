@@ -92,7 +92,7 @@
         "@vuelidate/validators": "^2.0.4",
         "@vueuse/core": "^15.1.0",
         "ilingo": "^6.2.2",
-        "vite": "^8.3.8",
+        "vite": "^8.4.0",
         "vue": "^3.5.46"
     },
     "peerDependencies": {
