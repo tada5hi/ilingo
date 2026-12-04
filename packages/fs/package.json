@@ -65,7 +65,7 @@
     "license": "MIT",
     "dependencies": {
         "ilingo": "^6.2.3",
-        "locter": "^4.3.0",
+        "locter": "^4.4.0",
         "pathe": "^2.0.3",
         "smob": "^1.6.2",
         "twinop": "^1.0.0"
