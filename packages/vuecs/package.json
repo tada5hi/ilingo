@@ -1,7 +1,7 @@
 {
     "name": "@ilingo/vuecs",
     "type": "module",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Bridge @vuecs/locale to @ilingo/vue: keep the ilingo locale in sync with the vuecs locale manager.",
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",
