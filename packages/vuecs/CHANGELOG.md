@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/tada5hi/ilingo/compare/vuecs-v0.1.0...vuecs-v0.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **vuecs:** require @vuecs/locale ^1.2.0 for the supported option ([cda4c9e](https://github.com/tada5hi/ilingo/commit/cda4c9e527902d92a86e0fcec523349eb755dcaf))
+
 ## 0.1.0 (2026-11-30)
 
 

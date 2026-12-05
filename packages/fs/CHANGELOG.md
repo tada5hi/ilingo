@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.5](https://github.com/tada5hi/ilingo/compare/fs-v6.1.4...fs-v6.1.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** bump the minorandpatch group with 2 updates ([#1096](https://github.com/tada5hi/ilingo/issues/1096)) ([962207b](https://github.com/tada5hi/ilingo/commit/962207b3f37757d5d439fc9a25db1d8bed841d24))
+
 ## [6.1.4](https://github.com/tada5hi/ilingo/compare/fs-v6.1.3...fs-v6.1.4) (2026-11-30)
 
 
