@@ -75,6 +75,6 @@
         "access": "public"
     },
     "devDependencies": {
-        "i18next": "^27.2.10"
+        "i18next": "^27.2.11"
     }
 }
