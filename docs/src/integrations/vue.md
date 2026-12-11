@@ -73,7 +73,7 @@ The ref is a `computedAsync` over `Ilingo.get()`, so it needs an initial value b
 
 That is what makes server-side rendering work: the SSR markup carries the translation, and the client's first render produces the same text instead of a hydration mismatch. Nothing to opt into — `useTranslation`, `<ITranslate>`, `<ITranslateT>` and `useScopedCatalog().t` all do it.
 
-Stores that need I/O (a cold `LoaderStore` or `FSStore`, a remote adapter) can't answer synchronously, so those keys still start at the placeholder and settle a tick later. See the [SSR recipe](../recipes/ssr#_5-the-first-render-getsync) for warming them up before a server render.
+`FSStore` is seeded too, cold or warm: it reads a namespace file from disk synchronously. Stores that need asynchronous I/O (a `LoaderStore` before its chunk has loaded, a remote adapter) can't answer synchronously, so those keys still start at the placeholder and settle a tick later. See the [SSR recipe](../recipes/ssr#_5-the-first-render-getsync) for warming them up before a server render.
 
 ### Calling it outside a component
 
