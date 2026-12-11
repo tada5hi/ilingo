@@ -74,6 +74,8 @@ You should name the file according to the type of content it holds (e.g. app, fo
 For example, let’s say you want to create a file containing error messages.
 You might simply name it `error.json` (or `error.ts`, `error.js`, ...). The supported extensions are `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, `.json` and `.conf`.
 
+TypeScript files load through Node's native type stripping. A file that uses syntax stripping cannot erase (an `enum`, a parameter property, a `namespace`) is retried with a transpiling loader by locter, on both the async and the sync read path, so it needs no build step either.
+
 Each file should return a **translations node**: a `defineTranslations(...)` value for script files, or a `{ "type": "translations", "data": { ... } }` literal for JSON files.
 
 **`app.json`**

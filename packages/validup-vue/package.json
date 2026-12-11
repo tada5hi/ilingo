@@ -63,13 +63,13 @@
     "devDependencies": {
         "@ilingo/validup": "^1.2.3",
         "@ilingo/vue": "^6.2.0",
-        "@validup/vue": "^2.0.2",
+        "@validup/vue": "^3.0.0",
         "@vitejs/plugin-vue": "^6.1.1",
         "@vue/test-utils": "^2.6.0",
         "@vueuse/core": "^15.1.0",
         "happy-dom": "^21.0.4",
         "ilingo": "^6.2.3",
-        "validup": "^2.0.2",
+        "validup": "^3.0.0",
         "vite": "^8.4.1",
         "vitest": "^5.1.1",
         "vue": "^3.5.47"
@@ -77,10 +77,10 @@
     "peerDependencies": {
         "@ilingo/validup": "^1.2.3",
         "@ilingo/vue": "^6.2.0",
-        "@validup/vue": "^2.0.2",
+        "@validup/vue": "^3.0.0",
         "@vueuse/core": "^14.4.0 || ^15.0.0",
         "ilingo": "^6.2.3",
-        "validup": "^2.0.2",
+        "validup": "^3.0.0",
         "vue": "^3.5.45"
     },
     "publishConfig": {
