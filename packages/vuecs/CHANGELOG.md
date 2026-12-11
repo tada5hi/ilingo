@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.1.1](https://github.com/tada5hi/ilingo/compare/vuecs-v0.1.0...vuecs-v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **vuecs:** require @vuecs/locale ^1.2.0 for the supported option ([cda4c9e](https://github.com/tada5hi/ilingo/commit/cda4c9e527902d92a86e0fcec523349eb755dcaf))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @ilingo/vue bumped from ^6.2.0 to ^6.3.0
+  * peerDependencies
+    * @ilingo/vue bumped from ^6.2.0 to ^6.3.0
+
 ## 0.1.0 (2026-11-30)
 
 

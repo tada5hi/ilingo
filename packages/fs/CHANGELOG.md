@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.2.0](https://github.com/tada5hi/ilingo/compare/fs-v6.1.4...fs-v6.2.0) (2026-12-11)
+
+
+### Features
+
+* **validup:** support validup 3 and resolve open chore and docs issues ([#1108](https://github.com/tada5hi/ilingo/issues/1108)) ([2e02447](https://github.com/tada5hi/ilingo/commit/2e02447c002b6b60424d8403f2fa33e79e79a39e)), closes [#1009](https://github.com/tada5hi/ilingo/issues/1009)
+
+
+### Bug Fixes
+
+* **deps:** bump the minorandpatch group with 2 updates ([#1096](https://github.com/tada5hi/ilingo/issues/1096)) ([962207b](https://github.com/tada5hi/ilingo/commit/962207b3f37757d5d439fc9a25db1d8bed841d24))
+
 ## [6.1.4](https://github.com/tada5hi/ilingo/compare/fs-v6.1.3...fs-v6.1.4) (2026-11-30)
 
 
