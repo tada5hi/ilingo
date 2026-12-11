@@ -11,7 +11,7 @@ import { Ilingo } from 'ilingo';
 import { IssueCode, defineIssueGroup, defineIssueItem } from '@ebec/core';
 import { Container } from 'validup';
 import type { IssueGroup, IssueItem } from '@ebec/core';
-import type { Validator } from 'validup';
+import type { ValidatorFn } from 'validup';
 import type { Composable } from '@validup/vue';
 import { useValidup } from '@validup/vue';
 import { mount } from '@vue/test-utils';
@@ -60,7 +60,7 @@ function ilingoTestPlugin(ilingo: Ilingo) {
     };
 }
 
-const isString: Validator = (ctx) => {
+const isString: ValidatorFn = (ctx) => {
     if (typeof ctx.value !== 'string') {
         throw new Error('Value is not a string');
     }
