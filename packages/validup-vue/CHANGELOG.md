@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.3.1](https://github.com/tada5hi/ilingo/compare/validup-vue-v1.3.0...validup-vue-v1.3.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* use canonical git+https repository url ([a7b2d4d](https://github.com/tada5hi/ilingo/commit/a7b2d4dc8df4f159b2177856fbe9ded9b011156c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @ilingo/validup bumped from ^1.3.0 to ^1.3.1
+  * peerDependencies
+    * @ilingo/validup bumped from ^1.3.0 to ^1.3.1
+
 ## [1.3.0](https://github.com/tada5hi/ilingo/compare/validup-vue-v1.2.4...validup-vue-v1.3.0) (2026-12-11)
 
 

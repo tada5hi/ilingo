@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/tada5hi/ilingo/compare/vuecs-v0.1.1...vuecs-v0.1.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* use canonical git+https repository url ([a7b2d4d](https://github.com/tada5hi/ilingo/commit/a7b2d4dc8df4f159b2177856fbe9ded9b011156c))
+
 ## [0.1.1](https://github.com/tada5hi/ilingo/compare/vuecs-v0.1.0...vuecs-v0.1.1) (2026-12-11)
 
 

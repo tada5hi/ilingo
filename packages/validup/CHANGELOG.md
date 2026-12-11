@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/tada5hi/ilingo/compare/validup-v1.3.0...validup-v1.3.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* use canonical git+https repository url ([a7b2d4d](https://github.com/tada5hi/ilingo/commit/a7b2d4dc8df4f159b2177856fbe9ded9b011156c))
+
 ## [1.3.0](https://github.com/tada5hi/ilingo/compare/validup-v1.2.3...validup-v1.3.0) (2026-12-11)
 
 
