@@ -41,6 +41,8 @@ A **dotted namespace maps to a dotted filename**: a `defineNamespace('app.nav', 
 
 Loading is provided by [`locter`](https://github.com/Tada5hi/locter) — first match wins.
 
+A `.ts` / `.mts` file is loaded through Node's native type stripping. When it uses syntax that stripping cannot erase (an `enum`, a parameter property, a `namespace`), locter retries it with a transpiling loader. The fallback applies to both `get()` and `getSync()`, so such a file needs no build step. A file that fails to parse at all still throws its real error on every read; the namespace is not cached as empty.
+
 ## File formats
 
 Each file holds a single namespace's **translations node** — a `{ "type": "translations", "data": { … } }` object. Plurals are plural nodes inside `data`.

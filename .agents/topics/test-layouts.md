@@ -67,11 +67,15 @@ unit/
 │                               #   extension matrix, definite miss, cache reuse, loadNamespaceSync,
 │                               #   answering during an in-flight async load, concurrent async readers,
 │                               #   invalidate mid-read, and the async-only-module vs real-fault split
+├── typescript.spec.ts          # TypeScript Node cannot strip (enum) loads through locter's transpiling
+│                               #   fallback on both paths; an unparseable module fails every read
 └── watch.spec.ts               # FSStore({ watch: true }) emits invalidate on file change;
                                 #   manual invalidate() drops cache; close() teardown is idempotent.
                                 #   Needs the optional `chokidar` peer dep installed (it is, devDep).
 data/
-└── language/{en,de,fr}/form.{cjs,ts,json}  # translations nodes; exercises locter's multi-extension resolution
+├── language/{en,de,fr}/form.{cjs,ts,json}  # translations nodes; exercises locter's multi-extension resolution
+├── language/de/status.ts                   # uses an enum, so it only loads through the transpiling fallback
+└── broken/de/form.ts                       # deliberately unparseable; kept apart so other suites never see it
 ```
 
 ### `packages/validup/test/` + `packages/validup-vue/test/`
