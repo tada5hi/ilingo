@@ -1,7 +1,7 @@
 {
     "name": "@ilingo/vue",
     "type": "module",
-    "version": "6.2.0",
+    "version": "6.3.0",
     "description": "Vue 3 integration for ilingo — provide/inject, reactive locale, the <ITranslate> component, a v-t directive, and the useTranslation composable.",
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",

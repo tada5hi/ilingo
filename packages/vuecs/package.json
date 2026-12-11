@@ -1,7 +1,7 @@
 {
     "name": "@ilingo/vuecs",
     "type": "module",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Bridge @vuecs/locale to @ilingo/vue: keep the ilingo locale in sync with the vuecs locale manager.",
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",
@@ -57,7 +57,7 @@
     },
     "homepage": "https://github.com/tada5hi/ilingo#readme",
     "devDependencies": {
-        "@ilingo/vue": "^6.2.0",
+        "@ilingo/vue": "^6.3.0",
         "@vuecs/core": "^3.6.1",
         "@vuecs/locale": "^1.2.3",
         "@vueuse/core": "^15.1.0",
@@ -68,7 +68,7 @@
         "vue": "^3.5.47"
     },
     "peerDependencies": {
-        "@ilingo/vue": "^6.2.0",
+        "@ilingo/vue": "^6.3.0",
         "@vuecs/locale": "^1.2.3",
         "vue": "^3.5.45"
     },

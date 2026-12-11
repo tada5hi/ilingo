@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.3.0](https://github.com/tada5hi/ilingo/compare/validup-vue-v1.2.4...validup-vue-v1.3.0) (2026-12-11)
+
+
+### Features
+
+* **validup:** support validup 3 and resolve open chore and docs issues ([#1108](https://github.com/tada5hi/ilingo/issues/1108)) ([2e02447](https://github.com/tada5hi/ilingo/commit/2e02447c002b6b60424d8403f2fa33e79e79a39e)), closes [#1009](https://github.com/tada5hi/ilingo/issues/1009)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @ilingo/validup bumped from ^1.2.3 to ^1.3.0
+    * @ilingo/vue bumped from ^6.2.0 to ^6.3.0
+  * peerDependencies
+    * @ilingo/validup bumped from ^1.2.3 to ^1.3.0
+    * @ilingo/vue bumped from ^6.2.0 to ^6.3.0
+
 ## [1.2.4](https://github.com/tada5hi/ilingo/compare/validup-vue-v1.2.3...validup-vue-v1.2.4) (2026-11-30)
 
 
